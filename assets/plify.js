@@ -39,25 +39,25 @@
       width: 2048,
       height: 1164,
       alt: "Tela real do dashboard da Plify com clientes, propostas, contratos e gráficos.",
-      title: "Uma visão geral de tudo.",
+      title: "Clientes e faturamento",
       description:
-        "Clientes, contratos, propostas e resultados em uma visão centralizada.",
+        "Acompanhe a receita do mês, a receita recorrente, a evolução do faturamento e a distribuição de clientes.",
     },
     propostas: {
       image: "/assets/screens/propostas.webp",
       width: 700,
       height: 398,
       alt: "Tela real de propostas comerciais da Plify.",
-      title: "Sua próxima proposta, organizada.",
+      title: "Propostas comerciais",
       description:
-        "Encontre suas propostas e acompanhe a apresentação dos seus serviços.",
+        "Reúna suas propostas e apresente os serviços ao cliente por link.",
     },
     contratos: {
       image: "/assets/screens/contratos.webp",
       width: 700,
       height: 398,
       alt: "Tela real de documentos e assinaturas da Plify.",
-      title: "Documentos que acompanham o trabalho.",
+      title: "Contratos e assinaturas",
       description:
         "Visualize contratos finalizados, pendentes de assinatura e seus documentos.",
     },
@@ -76,7 +76,12 @@
       if (active && focus) tab.focus();
     }
     screenshot.src = screen.image;
-    document.getElementById("screen-expand").href = screen.image;
+    const expand = document.getElementById("screen-expand");
+    expand.href = screen.image;
+    expand.setAttribute(
+      "aria-label",
+      "Ampliar " + screen.title + " em nova aba",
+    );
     screenshot.alt = screen.alt;
     screenshot.width = screen.width;
     screenshot.height = screen.height;
@@ -86,12 +91,29 @@
     panel.setAttribute("aria-labelledby", "tab-" + id);
   }
 
+  const horizontalTabs = matchMedia("(max-width: 700px)");
+  const tablist = document.querySelector(".screen-tabs");
+  function updateOrientation() {
+    tablist.setAttribute(
+      "aria-orientation",
+      horizontalTabs.matches ? "horizontal" : "vertical",
+    );
+  }
+  updateOrientation();
+  horizontalTabs.addEventListener("change", updateOrientation);
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener("click", () => selectScreen(tab.dataset.screen));
     tab.addEventListener("keydown", (event) => {
       let next;
-      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
-      if (event.key === "ArrowLeft")
+      if (
+        event.key === "ArrowRight" ||
+        (!horizontalTabs.matches && event.key === "ArrowDown")
+      )
+        next = (index + 1) % tabs.length;
+      if (
+        event.key === "ArrowLeft" ||
+        (!horizontalTabs.matches && event.key === "ArrowUp")
+      )
         next = (index - 1 + tabs.length) % tabs.length;
       if (event.key === "Home") next = 0;
       if (event.key === "End") next = tabs.length - 1;
@@ -138,6 +160,83 @@
     opener.focus();
   });
 
+  const example = document.getElementById("proposta-exemplo");
+  const exampleLink = document.querySelector("[data-example]");
+  const exampleHash = "#" + example.id;
+  function syncExample() {
+    if (location.hash === exampleHash && !example.open) {
+      example.showModal();
+      document.body.classList.add("dialog-open");
+      example.querySelector(".sample-close").focus({ preventScroll: true });
+    } else if (location.hash !== exampleHash && example.open) {
+      example.close();
+    }
+  }
+  exampleLink.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    event.preventDefault();
+    if (location.hash !== exampleHash) history.pushState(null, "", exampleHash);
+    syncExample();
+  });
+  example
+    .querySelector(".sample-close")
+    .addEventListener("click", () => example.close());
+  example.addEventListener("click", (event) => {
+    if (event.target !== example) return;
+    const box = example.getBoundingClientRect();
+    if (
+      event.clientX < box.left ||
+      event.clientX > box.right ||
+      event.clientY < box.top ||
+      event.clientY > box.bottom
+    )
+      example.close();
+  });
+  example.addEventListener("close", () => {
+    if (location.hash === exampleHash)
+      history.replaceState(null, "", location.pathname + location.search);
+    document.body.classList.remove("dialog-open");
+    exampleLink.focus({ preventScroll: true });
+  });
+  window.addEventListener("hashchange", syncExample);
+  window.addEventListener("popstate", syncExample);
+  syncExample();
+
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    const label = button.textContent;
+    let timer;
+    button.addEventListener("click", async () => {
+      const shareUrl = new URL(location.pathname, location.origin);
+      shareUrl.hash = exampleHash;
+      const host = button.parentElement;
+      try {
+        await navigator.clipboard.writeText(shareUrl.href);
+        host.querySelector(".copy-fallback")?.remove();
+        button.textContent = "Link copiado";
+        document.querySelector(".copy-feedback").textContent =
+          "Link do exemplo copiado.";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.textContent = label;
+          document.querySelector(".copy-feedback").textContent = "";
+        }, 2300);
+      } catch {
+        let field = host.querySelector(".copy-fallback");
+        if (!field) {
+          field = document.createElement("input");
+          field.className = "copy-fallback";
+          field.readOnly = true;
+          field.setAttribute("aria-label", "Link do exemplo para copiar");
+          host.append(field);
+        }
+        field.value = shareUrl.href;
+        field.focus();
+        field.select();
+      }
+    });
+  }
+
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const motionToggle = document.querySelector(".motion-toggle");
   motionToggle.hidden = reducedMotion.matches;
@@ -153,10 +252,10 @@
   });
 
   const identities = {
-    nimbo: ["nimbo.", "Estúdio de design"],
+    nimbo: ["nimbo.", "Consultoria de negócios"],
     norte: ["NORTE", "Criação e estratégia"],
     curva: ["casa curva.", "Arquitetura e interiores"],
-    orbita: ["órbita", "Produção audiovisual"],
+    traco: ["traço.", "Serviços de arquitetura"],
   };
   const sample = document.querySelector(".identity-demo");
   const choices = [...sample.querySelectorAll("[data-brand-choice]")];
