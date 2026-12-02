@@ -89,6 +89,20 @@
             A Plify organiza o combinado com cada cliente e a próxima entrega da
             sua agenda.
           </p>
+          <figure class="intro-film" id="video" aria-label="Vídeo de apresentação da Plify">
+            <div class="film-surface">
+              <video id="intro-video" controls playsinline preload="none" width="1920" height="1080"
+                poster="/assets/capa-apresentacao.webp" aria-label="Apresentação da Plify, dublada e legendada em português">
+                <source src="/assets/apresentacao-plify.mp4" type="video/mp4" />
+                <a href="/assets/apresentacao-plify.mp4">Abrir o vídeo da Plify</a>
+              </video>
+              <button type="button" class="film-cover" hidden aria-label="Assistir à apresentação com som, 28 segundos">
+                <span class="film-control"><i class="film-play" aria-hidden="true"></i>Assistir com som</span>
+                <span class="film-duration" aria-hidden="true">0:28</span>
+              </button>
+            </div>
+            <figcaption class="film-fallback" hidden><a href="/assets/apresentacao-plify.mp4">Abrir o arquivo de vídeo</a></figcaption>
+          </figure>
           <div class="actions">
             <a class="button primary" href="#demonstracao"
               >Experimentar demonstração
@@ -588,7 +602,7 @@
               Filmmaker
             </button>
           </div>
-          <div class="profile-stage">
+          <div class="profile-stage" id="exemplos-profissoes">
             <article
               class="profile-panel"
               id="caso-fotografia"
@@ -833,6 +847,11 @@
                 </div>
               </div>
             </article>
+          </div>
+          <div class="profile-nav" role="group" aria-label="Navegar pelos exemplos" hidden>
+            <span class="profile-count" aria-live="polite" aria-atomic="true">Fotografia · 1 de 7</span>
+            <button type="button" data-profile-shift="-1" aria-label="Profissão anterior" aria-controls="exemplos-profissoes">←</button>
+            <button type="button" data-profile-shift="1" aria-label="Próxima profissão" aria-controls="exemplos-profissoes">→</button>
           </div>
         </div>
       </section>

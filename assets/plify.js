@@ -137,9 +137,48 @@
 
   const dialog = document.getElementById("demo-dialog");
   const video = document.getElementById("demo-video");
+  const introVideo = document.getElementById("intro-video");
+  const filmCover = document.querySelector(".film-cover");
+  const fallback = document.querySelector(".film-fallback");
+  introVideo.controls = false;
+  filmCover.hidden = false;
+  filmCover.addEventListener("click", () => {
+    introVideo.controls = true;
+    introVideo.muted = false;
+    introVideo.play().then(() => {
+      introVideo.focus({ preventScroll: true });
+    }).catch(() => {
+      filmCover.hidden = true;
+      fallback.hidden = false;
+    });
+  });
+  introVideo.addEventListener("playing", () => {
+    filmCover.hidden = true;
+    fallback.hidden = true;
+  });
+  introVideo.addEventListener("ended", () => {
+    introVideo.controls = false;
+    filmCover.hidden = false;
+    filmCover.focus({ preventScroll: true });
+  });
+  introVideo.addEventListener("error", () => {
+    filmCover.hidden = true;
+    fallback.hidden = false;
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !document.fullscreenElement &&
+          !introVideo.webkitDisplayingFullscreen && document.pictureInPictureElement !== introVideo)
+        introVideo.pause();
+    }).observe(introVideo);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && document.pictureInPictureElement !== introVideo) introVideo.pause();
+  });
   let opener;
   const close = document.querySelector(".dialog-close");
   function openDemo(event) {
+    introVideo.pause();
     opener = event.currentTarget;
     if (typeof dialog.showModal !== "function") {
       window.open("/assets/plify-tour.mp4", "_blank", "noopener,noreferrer");
@@ -361,6 +400,7 @@
     if (
       !canMove() ||
       !stageVisible ||
+      !introVideo.paused ||
       document.hidden ||
       document.body.classList.contains("dialog-open") ||
       navigator.connection?.saveData
@@ -393,9 +433,11 @@
     document.getElementById("flow-next").firstChild.textContent =
       step.action + " ";
     stageFields.forEach((field, i) => (field.textContent = step.sheet[i]));
-    flowButtons.forEach((b, i) =>
-      b.setAttribute("aria-pressed", String(i === index)),
-    );
+    stage.querySelector(".flow-tabs").style.setProperty("--flow-progress", (index + 1) / steps.length);
+    flowButtons.forEach((button, i) => {
+      button.setAttribute("aria-pressed", String(i === index));
+      button.classList.toggle("is-complete", i < index);
+    });
     document.getElementById("step-live").textContent =
       "Etapa " + (index + 1) + " de 4. " + step.title;
     if (previousModel !== step.model) {
@@ -528,7 +570,7 @@
     frame = 0;
     last = 0;
     drawWaves();
-    if (canMove() && !document.hidden && heroVisible && ctx)
+    if (canMove() && !document.hidden && introVideo.paused && heroVisible && ctx)
       frame = requestAnimationFrame(tick);
   }
   function sizeCanvas() {
@@ -594,17 +636,62 @@
     [stage, canvas, ...blocks].forEach((el) => observer.observe(el));
   } else stageVisible = true;
   syncMotion();
-  const profileButtons = [...document.querySelectorAll("[data-profile]")];
-  for (const choice of profileButtons)
-    choice.addEventListener("click", () => {
-      for (const button of profileButtons) {
-        const active = choice === button,
-          panel = document.getElementById(button.getAttribute("aria-controls"));
-        button.setAttribute("aria-pressed", String(active));
-        panel.hidden = !active;
-        if (active) replayClass(panel, "switched");
-      }
+  for (const event of ["play", "pause"]) {
+    introVideo.addEventListener(event, () => {
+      syncCanvas();
+      syncFilm();
     });
+  }
+  const profileButtons = [...document.querySelectorAll("[data-profile]")];
+  const profileStage = document.querySelector(".profile-stage");
+  const profileNav = document.querySelector(".profile-nav");
+  let profileIndex = 0;
+  function showProfile(index, direction) {
+    if (index === profileIndex) return;
+    profileIndex = index;
+    profileStage.style.setProperty("--card-offset", (direction * 26) + "px");
+    profileStage.style.setProperty("--card-turn", (direction * 24) + "deg");
+    profileButtons.forEach((button, i) => {
+      const active = i === index;
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      button.setAttribute("aria-pressed", String(active));
+      panel.hidden = !active;
+      if (active) replayClass(panel, "switched");
+    });
+    profileNav.querySelector(".profile-count").textContent =
+      profileButtons[index].textContent.trim() + " · " + (index + 1) + " de " + profileButtons.length;
+  }
+  function shiftProfile(direction) {
+    showProfile((profileIndex + direction + profileButtons.length) % profileButtons.length, direction);
+  }
+  profileNav.hidden = false;
+  profileButtons.forEach((button, i) => button.addEventListener("click", () =>
+    showProfile(i, Math.sign(i - profileIndex))));
+  profileNav.querySelectorAll("[data-profile-shift]").forEach((button) =>
+    button.addEventListener("click", () => shiftProfile(Number(button.dataset.profileShift))));
+  let profileTouch;
+  let suppressPosterClick = false;
+  profileStage.addEventListener("pointerdown", (event) => {
+    suppressPosterClick = false;
+    if (event.pointerType === "touch" && event.isPrimary)
+      profileTouch = { x: event.clientX, y: event.clientY };
+  });
+  profileStage.addEventListener("pointercancel", () => { profileTouch = null; });
+  profileStage.addEventListener("pointerup", (event) => {
+    if (!profileTouch) return;
+    const dx = event.clientX - profileTouch.x, dy = event.clientY - profileTouch.y;
+    profileTouch = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      suppressPosterClick = true;
+      shiftProfile(dx < 0 ? 1 : -1);
+    }
+  });
+  profileStage.addEventListener("click", (event) => {
+    if (suppressPosterClick && event.detail) {
+      event.stopPropagation();
+      suppressPosterClick = false;
+    }
+  }, true);
   const board = document.querySelector(".kanban"),
     advance = document.getElementById("advance-task");
   const boardLabels = [
