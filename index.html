@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0a090c" />
+    <meta name="theme-color" content="#0b0b10" />
     <title>Plify | Propostas por link, contratos e gestão para autônomos</title>
     <meta
       name="description"
@@ -26,14 +26,14 @@
     <meta property="og:url" content="https://plifybr.vercel.app/" />
     <meta
       property="og:image"
-      content="https://plifybr.vercel.app/assets/plify-movimento.jpg"
+      content="https://plifybr.vercel.app/assets/plify-vermelho.jpg"
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:image"
-      content="https://plifybr.vercel.app/assets/plify-movimento.jpg"
+      content="https://plifybr.vercel.app/assets/plify-vermelho.jpg"
     />
     <link rel="icon" href="/assets/plify-logo.webp" type="image/webp" />
     <link
@@ -49,169 +49,170 @@
   <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header">
-      <div class="wrap nav">
+      <div class="nav">
         <a class="brand" href="#inicio" aria-label="Plify, início"
-          ><img
-            src="/assets/plify-logo.webp"
-            alt="Plify"
-            width="595"
-            height="283"
-        /></a>
+          ><span class="wordmark" aria-hidden="true">Plify<b>.</b></span></a
+        >
         <nav id="main-navigation" aria-label="Navegação principal">
-          <a href="#sistema">Plataforma</a><a href="#recursos">Recursos</a
+          <a href="#demonstracao">Como funciona</a
+          ><a href="#recursos">Recursos</a><a href="#profissoes">Para quem</a
           ><a href="#planos">Planos</a>
         </nav>
         <div class="account-nav">
           <a class="login-link" href="https://www.plify360.com.br/login"
             >Entrar</a
           ><a class="button nav-cta" href="https://www.plify360.com.br/cadastro"
-            >Criar conta
-            <span aria-hidden="true"
-              ><b class="arrow-mark" aria-hidden="true"></b></span
-          ></a>
-          <button
-            class="menu-toggle"
+            >Criar conta</a
+          ><button
             type="button"
-            aria-expanded="false"
+            class="menu-toggle"
             aria-controls="main-navigation"
+            aria-expanded="false"
             aria-label="Abrir menu"
           >
-            <span></span><span></span>
+            <i></i><i></i>
           </button>
         </div>
       </div>
     </header>
     <main id="conteudo">
       <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <div class="wrap launch-copy">
-          <p class="launch-kicker">
-            <i aria-hidden="true"></i> Gestão para autônomos
-          </p>
+        <canvas class="mesh" aria-hidden="true"></canvas>
+        <div class="horizon" aria-hidden="true"></div>
+        <div class="launch wrap">
+          <p class="kicker"><i></i> Gestão para quem trabalha por conta</p>
           <h1 id="hero-title">
-            <span>Seu trabalho por conta,</span> <em>em um só lugar.</em>
+            <span>Do primeiro “oi”</span><strong>ao contrato assinado.</strong>
           </h1>
-          <p class="hero-description">
-            Envie propostas por link, acompanhe contratos e veja seus clientes e
-            seu faturamento no mesmo painel.
+          <p>
+            Proposta por link, assinatura digital e faturamento no mesmo painel.
+            A Plify organiza o combinado com cada cliente e a próxima entrega da
+            sua agenda.
           </p>
-          <div class="hero-actions">
-            <a href="#planos" class="button primary">Consultar planos</a>
-            <button type="button" class="video-open text-action">
-              <i class="play" aria-hidden="true"></i> Ver a Plify por dentro
-            </button>
+          <div class="actions">
+            <a class="button primary" href="#demonstracao"
+              >Experimentar demonstração
+              <i class="down" aria-hidden="true"></i></a
+            ><a class="button glass" href="#planos">Ver planos</a>
           </div>
         </div>
-        <div
-          class="cinema wrap"
-          data-chapter="propostas"
-          aria-label="Demonstração em 3D dos recursos da Plify"
+        <section
+          class="workbench wrap"
+          id="demonstracao"
+          aria-labelledby="demo-flow-title"
         >
-          <div class="cinema-stage">
-            <div class="light-field" aria-hidden="true"></div>
-            <div class="scene-shadow" aria-hidden="true"></div>
-            <div class="scene-art" aria-hidden="true">
-              <img
-                class="scene-poster"
-                src="/assets/cenas/propostas.webp"
-                width="960"
-                height="672"
-                alt=""
-                fetchpriority="high"
-              />
-              <video
-                class="model-film"
-                muted
-                playsinline
-                loop
-                preload="none"
-                tabindex="-1"
-                disablepictureinpicture
-              ></video>
-            </div>
-            <div class="scene-meta">
-              <span class="edition">Plify <i></i> Plataforma</span>
-              <button
-                type="button"
-                class="motion-toggle"
-                aria-pressed="false"
-                aria-label="Pausar animações"
-                title="Pausar animações"
-                hidden
-              >
-                <i aria-hidden="true"></i>
-              </button>
-            </div>
-            <div class="scene-copy" aria-live="polite" aria-atomic="true">
-              <p class="scene-count"><span>01</span> / 03</p>
-              <h2 class="scene-title">Propostas<br /><em>por link.</em></h2>
-              <p class="scene-detail">
-                Seu cliente abre a proposta em um link que você pode
-                compartilhar.
+          <div class="workbench-top">
+            <span class="mini-brand" aria-hidden="true">P<b>.</b></span
+            ><span>Demonstração interativa</span
+            ><button
+              type="button"
+              class="motion-toggle"
+              aria-pressed="false"
+              aria-label="Pausar animações"
+              title="Pausar animações"
+              hidden
+            >
+              <i></i>
+            </button>
+          </div>
+          <div class="work-layout">
+            <div class="work-copy">
+              <p class="eyebrow" id="flow-index">Etapa 1 de 4 · Clientes</p>
+              <h2 id="demo-flow-title">O primeiro contato já tem lugar.</h2>
+              <p id="flow-description">
+                Casa Brava pediu um orçamento de identidade visual. Guarde o
+                contato, o que a cliente pediu e qual será o próximo passo no
+                seu pipeline de vendas.
               </p>
-              <div class="scene-actions">
-                <a href="#proposta-exemplo" data-example>Abrir exemplo</a>
-                <button data-copy type="button">Copiar link</button>
-                <a
-                  href="#sistema"
-                  class="scene-explore"
-                  data-screen-link="contratos"
-                  hidden
-                  >Explorar contratos</a
-                >
+              <button type="button" class="button paper" id="flow-next">
+                Montar a proposta <span aria-hidden="true">→</span>
+              </button>
+              <a href="#proposta-exemplo" data-example
+                >Abrir proposta de exemplo</a
+              >
+            </div>
+            <div
+              class="flow-art"
+              aria-label="Exemplo ilustrativo do projeto Casa Brava"
+            >
+              <div class="flow-object" aria-hidden="true">
+                <img
+                  width="960"
+                  height="672"
+                  class="scene-poster"
+                  alt=""
+                  src="/assets/cenas/propostas.webp"
+                /><video
+                  muted
+                  playsinline
+                  loop
+                  preload="none"
+                  class="model-film"
+                  tabindex="-1"
+                  disablepictureinpicture
+                ></video>
+              </div>
+              <div class="sheet-stack">
+                <div class="sheet">
+                  <div class="sheet-heading">
+                    <span class="sheet-logo">P<b>.</b></span
+                    ><span id="sheet-module">Ficha do cliente</span
+                    ><i aria-hidden="true"></i>
+                  </div>
+                  <div class="sheet-main">
+                    <small id="sheet-kicker">Contato comercial</small
+                    ><strong id="sheet-title">Casa Brava</strong>
+                    <p id="sheet-desc">Projeto de identidade visual</p>
+                    <div class="sheet-rows">
+                      <span id="sheet-row-1">Contato registrado</span
+                      ><b id="sheet-value-1">Hoje</b
+                      ><span id="sheet-row-2">Próxima ação</span
+                      ><b id="sheet-value-2">Preparar proposta</b>
+                    </div>
+                  </div>
+                  <div class="visual-status">
+                    <i aria-hidden="true"></i
+                    ><span id="sheet-status">Em negociação</span>
+                  </div>
+                </div>
+                <div class="signal-note" aria-hidden="true">
+                  <i></i><span id="signal-text">Briefing recebido</span>
+                </div>
               </div>
             </div>
           </div>
-          <div class="chapter-strip" role="group" aria-label="Escolher cena">
-            <button
-              type="button"
-              data-chapter-choice="propostas"
-              aria-pressed="true"
-            >
-              <span class="chapter-number">01</span>Propostas
-            </button>
-            <button
-              type="button"
-              data-chapter-choice="contratos"
-              aria-pressed="false"
-            >
-              <span class="chapter-number">02</span>Contratos
-            </button>
-            <button
-              type="button"
-              data-chapter-choice="faturamento"
-              aria-pressed="false"
-            >
-              <span class="chapter-number">03</span>Faturamento
+          <div
+            class="flow-tabs"
+            role="group"
+            aria-label="Escolher etapa da demonstração"
+          >
+            <button data-step="0" aria-pressed="true" type="button">
+              <small>01</small>Cliente</button
+            ><button data-step="1" aria-pressed="false" type="button">
+              <small>02</small>Proposta</button
+            ><button data-step="2" aria-pressed="false" type="button">
+              <small>03</small>Contrato</button
+            ><button data-step="3" aria-pressed="false" type="button">
+              <small>04</small>Faturamento
             </button>
           </div>
-        </div>
+          <span class="sr" id="step-live" role="status"></span>
+        </section>
       </section>
-      <section
-        class="audience-strip"
-        aria-label="Profissionais que podem usar a Plify"
-      >
-        <div class="marquee" data-marquee>
-          <div class="marquee-track">
-            <div class="marquee-group">
-              <span>Consultores</span><i aria-hidden="true"></i
-              ><span>Prestadores de serviços</span><i aria-hidden="true"></i
-              ><span>Designers</span><i aria-hidden="true"></i
-              ><span>Fotógrafos</span><i aria-hidden="true"></i
-              ><span>Profissionais liberais</span><i aria-hidden="true"></i
-              ><span>Gestores de tráfego</span><i aria-hidden="true"></i>
-            </div>
-            <div class="marquee-group" aria-hidden="true">
-              <span>Consultores</span><i aria-hidden="true"></i
-              ><span>Prestadores de serviços</span><i aria-hidden="true"></i
-              ><span>Designers</span><i aria-hidden="true"></i
-              ><span>Fotógrafos</span><i aria-hidden="true"></i
-              ><span>Profissionais liberais</span><i aria-hidden="true"></i
-              ><span>Gestores de tráfego</span><i aria-hidden="true"></i>
-            </div>
+      <div class="marquee" aria-label="Recursos da Plify">
+        <div class="marquee-track">
+          <div>
+            <span>Propostas por link</span><span>Assinatura digital</span
+            ><span>Carteira de clientes</span><span>Faturamento</span
+            ><span>Projetos e entregas</span><span>Agenda</span>
+          </div>
+          <div aria-hidden="true">
+            <span>Propostas por link</span><span>Assinatura digital</span
+            ><span>Carteira de clientes</span><span>Faturamento</span
+            ><span>Projetos e entregas</span><span>Agenda</span>
           </div>
         </div>
-      </section>
-
+      </div>
       <section
         id="sistema"
         class="section product-section"
@@ -219,9 +220,12 @@
       >
         <div class="wrap explorer">
           <div class="explorer-copy">
-            <p class="label">Por dentro da Plify</p>
-            <h2 id="product-title">Veja a Plify por dentro.</h2>
-            <p>Escolha uma tela para ver como a Plify organiza cada etapa.</p>
+            <p class="label">Telas da plataforma</p>
+            <h2 id="product-title">Veja onde cada coisa fica.</h2>
+            <p>
+              Abra as telas de propostas, contratos e dashboard. Toque na imagem
+              para ler os detalhes em tamanho maior.
+            </p>
             <div
               class="screen-tabs"
               role="tablist"
@@ -271,6 +275,9 @@
                 ></i>
               </button>
             </div>
+            <button class="video-open inline" type="button">
+              Assistir à demonstração
+            </button>
           </div>
           <div
             class="screen-panel"
@@ -301,128 +308,531 @@
             <div class="screen-description">
               <strong id="screen-title">Propostas comerciais</strong>
               <p id="screen-description">
-                Reúna suas propostas e apresente os serviços ao cliente por
-                link.
+                Consulte as propostas salvas, encontre a versão de cada cliente
+                e recupere o link para enviar novamente.
               </p>
             </div>
           </div>
         </div>
       </section>
-      <section
-        id="recursos"
-        class="resources section"
-        aria-labelledby="features-title"
-      >
+      <section class="routine light" id="recursos">
         <div class="wrap">
-          <div class="section-heading">
-            <div>
-              <p class="label">Sua rotina de trabalho</p>
-              <h2 id="features-title">O que vem depois do contrato?</h2>
-            </div>
+          <header class="section-head">
+            <p class="eyebrow">Os recursos na prática</p>
+            <h2>Fechou o trabalho.<br /><em>E agora?</em></h2>
             <p>
-              Controle a entrega, os compromissos e os próximos passos de cada
-              cliente.
+              Organize a entrega, marque os compromissos e acompanhe o dinheiro
+              que o trabalho gera. Experimente os exemplos abaixo.
             </p>
-          </div>
-          <div class="resource-grid">
-            <article class="featured-resource">
-              <div class="board-example" aria-label="Exemplo de quadro Kanban">
-                <div class="moving-task" aria-hidden="true">Revisar escopo</div>
-                <div class="board-col">
-                  <span>A fazer</span><b>Preparar briefing</b>
+          </header>
+          <div class="bento">
+            <article class="tool-card board-card">
+              <div class="mini-head">
+                <span>Kanban do projeto</span><small>Exemplo</small>
+              </div>
+              <div class="kanban">
+                <div><small>A fazer</small><i>Separar arquivos</i></div>
+                <div><small>Em revisão</small><i>Revisar layout</i></div>
+                <div><small>Entregue</small><i>Briefing</i></div>
+                <b class="task-token">Carrossel de Natal</b>
+              </div>
+              <div class="tool-copy">
+                <h3>Saiba o que entregar a seguir.</h3>
+                <p>
+                  No Kanban, cada tarefa ocupa uma etapa. Uma social media pode
+                  separar as peças em criação, aprovação e entrega, mesmo
+                  cuidando de vários clientes.
+                </p>
+                <button type="button" class="inline" id="advance-task">
+                  Mover para revisão</button
+                ><span class="sr" role="status" id="board-live"></span>
+              </div>
+            </article>
+            <article class="tool-card revenue-card">
+              <div class="mini-head">
+                <span>Dashboard financeiro</span><small>Exemplo</small>
+              </div>
+              <div class="revenue">
+                <div>
+                  <small>Receita do semestre</small
+                  ><strong id="money">R$ 12.600</strong>
                 </div>
-                <div class="board-col">
-                  <span>Em andamento</span><b>Executar projeto</b>
-                </div>
-                <div class="board-col">
-                  <span>Concluído</span><b>Enviar proposta</b>
+                <div class="bars" aria-hidden="true">
+                  <i style="--h: 33%" data-month="Jan"></i
+                  ><i style="--h: 55%" data-month="Fev"></i
+                  ><i style="--h: 43%" data-month="Mar"></i
+                  ><i style="--h: 80%" data-month="Abr"></i
+                  ><i style="--h: 57%" data-month="Mai"></i
+                  ><i style="--h: 93%" data-month="Jun"></i>
                 </div>
               </div>
-              <div class="resource-body">
-                <h3>Projetos e tarefas</h3>
+              <div class="tool-copy">
+                <h3>Veja de onde vem a receita.</h3>
                 <p>
-                  Divida o trabalho em etapas e acompanhe no Kanban o que falta
-                  fazer e o que já foi entregue.
+                  Compare projetos pontuais com mensalidades recorrentes. No
+                  painel, confira também quantos clientes você atende e quais
+                  contratos foram finalizados.
+                </p>
+                <div
+                  class="choices"
+                  role="group"
+                  aria-label="Tipo de receita no exemplo"
+                >
+                  <button
+                    type="button"
+                    data-revenue="pontual"
+                    aria-pressed="true"
+                  >
+                    Pontual</button
+                  ><button
+                    type="button"
+                    data-revenue="recorrente"
+                    aria-pressed="false"
+                  >
+                    Recorrente
+                  </button>
+                </div>
+                <span id="money-live" class="sr" role="status"></span>
+              </div>
+            </article>
+            <article class="tool-card agenda-card">
+              <div class="mini-head">
+                <span>Agenda de fotografia</span><small>Exemplo</small>
+              </div>
+              <div class="agenda-list">
+                <div><time>08:00</time><b>Ensaio de família</b></div>
+                <div><time>14:00</time><b>Formatura</b></div>
+                <div><time>20:00</time><b>Confraternização</b></div>
+              </div>
+              <div class="tool-copy">
+                <h3>Reserve o horário de cada cliente.</h3>
+                <p>
+                  Antes de aceitar outro evento, confira o dia inteiro. A agenda
+                  interna está nos dois planos. No Pro, você também pode
+                  conectar o Google Calendar.
                 </p>
               </div>
             </article>
-            <div class="resource-list">
-              <article>
-                <div class="resource-art agenda-art" aria-hidden="true">
-                  <div class="agenda-sheet">
-                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i
-                    ><i></i><i></i><i></i><i></i><i></i><i></i>
-                  </div>
-                  <span>09:00 · Reunião</span>
-                </div>
-                <div class="resource-body">
-                  <h3>Agenda</h3>
-                  <p>
-                    Organize compromissos na agenda da Plify. No Pro, conecte o
-                    Google Calendar e integre a agenda ao celular.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <div class="resource-art chart-art">
-                  <div class="chart-readout">
-                    <small>Receita de exemplo</small
-                    ><strong aria-live="polite" class="chart-total"
-                      >R$ 12.600</strong
-                    >
-                    <div
-                      class="chart-filters"
-                      role="group"
-                      aria-label="Receita de exemplo de janeiro a junho"
-                    >
-                      <button
-                        type="button"
-                        aria-pressed="true"
-                        data-revenue="pontual"
-                      >
-                        Pontual</button
-                      ><button
-                        type="button"
-                        aria-pressed="false"
-                        data-revenue="recorrente"
-                      >
-                        Recorrente
-                      </button>
-                    </div>
-                  </div>
-                  <div class="micro-chart" aria-hidden="true">
-                    <i style="--bar: 33%" data-month="Jan"></i
-                    ><i style="--bar: 55%" data-month="Fev"></i
-                    ><i style="--bar: 43%" data-month="Mar"></i
-                    ><i style="--bar: 80%" data-month="Abr"></i
-                    ><i style="--bar: 57%" data-month="Mai"></i
-                    ><i style="--bar: 93%" data-month="Jun"></i>
-                  </div>
-                </div>
-                <div class="resource-body">
-                  <h3>Clientes e finanças</h3>
-                  <p>
-                    Acompanhe cada negociação no pipeline de vendas. Consulte os
-                    relatórios de receitas pontuais e recorrentes e registre
-                    seus gastos.
-                  </p>
-                </div>
-              </article>
-              <article>
-                <div class="resource-art mind-art" aria-hidden="true">
-                  <div class="mind-center">Projeto</div>
-                  <div class="mind-branches"><i>Ideias</i><i>Etapas</i></div>
-                </div>
-                <div class="resource-body">
-                  <h3>Planejamento</h3>
-                  <p>
-                    Estruture ideias em mapas mentais, faça contas na
-                    calculadora e consulte o Chat IA. O Pro inclui a gestão de
-                    anúncios e suas métricas.
-                  </p>
-                </div>
-              </article>
+          </div>
+          <div class="toolkit">
+            <h3>E quando você precisa de mais?</h3>
+            <div>
+              <details>
+                <summary>
+                  Clientes e pipeline<i aria-hidden="true">+</i>
+                </summary>
+                <p>
+                  Reúna os dados e o histórico de cada contato. Distribua as
+                  oportunidades por etapa para saber a quem retornar, quem já
+                  recebeu uma proposta e com quem você fechou.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Calculadora e gastos<i aria-hidden="true">+</i>
+                </summary>
+                <p>
+                  Use a calculadora para montar o preço antes de enviar a
+                  proposta. Registre os gastos e compare com o valor que você
+                  combinou pelo serviço.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Projetos e mapas mentais<i aria-hidden="true">+</i>
+                </summary>
+                <p>
+                  Organize o briefing no mapa mental e transforme as ideias em
+                  tarefas de projeto. O Kanban ajuda a enxergar o que está
+                  pendente, em andamento e entregue.
+                </p>
+              </details>
+              <details>
+                <summary>Chat IA<i aria-hidden="true">+</i></summary>
+                <p>
+                  Use o Chat IA como apoio para rascunhar o escopo de um
+                  serviço, organizar um briefing ou preparar perguntas para a
+                  próxima reunião. Revise o texto antes de enviá-lo.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Gestão de Ads no Pro<i aria-hidden="true">+</i>
+                </summary>
+                <p>
+                  Consulte investimento, cliques e leads das campanhas. Um
+                  gestor de tráfego pode usar esses números para conversar com o
+                  cliente sobre o resultado do período.
+                </p>
+              </details>
             </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="inbox-section"
+        id="perguntas-clientes"
+        aria-labelledby="inbox-title"
+      >
+        <div class="wrap inbox-grid">
+          <div>
+            <p class="eyebrow">No atendimento</p>
+            <h2 id="inbox-title">Quando o cliente pergunta…</h2>
+            <p>Escolha uma mensagem para ver onde encontrar a resposta.</p>
+            <div
+              class="inbox-select"
+              role="group"
+              aria-label="Assunto da conversa"
+            >
+              <button type="button" data-conversation="0" aria-pressed="true">
+                Orçamento</button
+              ><button type="button" data-conversation="1" aria-pressed="false">
+                Revisões</button
+              ><button type="button" data-conversation="2" aria-pressed="false">
+                Mensalidade
+              </button>
+            </div>
+          </div>
+          <div class="inbox-demo">
+            <div class="chat-line">
+              <span class="avatar" aria-hidden="true">CB</span>
+              <div>
+                <small>Casa Brava · Exemplo</small>
+                <p id="client-question">
+                  “Pode me mandar o orçamento de novo?”
+                </p>
+              </div>
+            </div>
+            <div class="answer-line">
+              <span>Na Plify</span>
+              <h3 id="client-answer">Recupere a proposta pelo cliente.</h3>
+              <p id="client-help">
+                Abra as propostas salvas de Casa Brava e compartilhe o mesmo
+                link com as entregas e o investimento.
+              </p>
+              <a
+                class="inline"
+                href="#sistema"
+                data-screen-link="propostas"
+                id="client-screen"
+                >Ver tela de propostas</a
+              >
+            </div>
+          </div>
+          <span class="sr" id="conversation-live" role="status"></span>
+        </div>
+      </section>
+      <section id="profissoes" class="professions">
+        <div class="wrap">
+          <header class="section-head">
+            <p class="eyebrow">Feita para autônomos</p>
+            <h2>Como fica <em>na sua profissão?</em></h2>
+            <p>
+              Escolha sua área e veja como aplicar a Plify em uma situação da
+              sua rotina.
+            </p>
+          </header>
+          <div
+            class="profile-choices"
+            role="group"
+            aria-label="Escolha sua profissão"
+          >
+            <button
+              type="button"
+              data-profile="fotografia"
+              aria-controls="caso-fotografia"
+              aria-pressed="true"
+            >
+              Fotografia</button
+            ><button
+              type="button"
+              data-profile="advocacia"
+              aria-controls="caso-advocacia"
+              aria-pressed="false"
+            >
+              Advocacia</button
+            ><button
+              type="button"
+              data-profile="design"
+              aria-controls="caso-design"
+              aria-pressed="false"
+            >
+              Design</button
+            ><button
+              type="button"
+              data-profile="social-media"
+              aria-controls="caso-social-media"
+              aria-pressed="false"
+            >
+              Social media</button
+            ><button
+              type="button"
+              data-profile="trafego"
+              aria-controls="caso-trafego"
+              aria-pressed="false"
+            >
+              Gestão de tráfego</button
+            ><button
+              type="button"
+              data-profile="personal"
+              aria-controls="caso-personal"
+              aria-pressed="false"
+            >
+              Personal trainer</button
+            ><button
+              type="button"
+              data-profile="video"
+              aria-controls="caso-video"
+              aria-pressed="false"
+            >
+              Filmmaker
+            </button>
+          </div>
+          <div class="profile-stage">
+            <article
+              class="profile-panel"
+              id="caso-fotografia"
+              aria-label="Fotografia"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/fotografia.webp"
+                    alt="Agenda de um fotógrafo com três compromissos no sábado."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para fotografia</p>
+                <h3>Três eventos e um só sábado.</h3>
+                <p>
+                  Confira os horários antes de reservar a data e guarde a
+                  proposta de cada cobertura junto do cliente. No Pro, conecte
+                  os compromissos ao Google Calendar.
+                </p>
+                <div class="module-tags">
+                  <span>Agenda</span><span>Propostas</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-advocacia"
+              hidden
+              aria-label="Advocacia"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/advocacia.webp"
+                    alt="Post sobre uma proposta de honorários e assinatura digital."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para advocacia</p>
+                <h3>Honorários combinados por escrito.</h3>
+                <p>
+                  Apresente o serviço e seu valor em uma proposta por link.
+                  Depois da aprovação, reúna as condições no contrato e
+                  acompanhe a assinatura digital.
+                </p>
+                <div class="module-tags">
+                  <span>Propostas</span><span>Contratos</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-design"
+              hidden
+              aria-label="Design"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/design.webp"
+                    alt="Post sobre a décima quarta revisão de um arquivo de design."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para design</p>
+                <h3>Quantas revisões estão incluídas?</h3>
+                <p>
+                  Defina as entregas e o número de revisões na proposta.
+                  Consulte o contrato durante o projeto e acompanhe no Kanban o
+                  que ainda depende de aprovação.
+                </p>
+                <div class="module-tags">
+                  <span>Contratos</span><span>Kanban</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-social-media"
+              hidden
+              aria-label="Social media"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/social-media.webp"
+                    alt="Quadro com peças de Natal a fazer, em aprovação e publicadas."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para social media</p>
+                <h3>Seis clientes, seis pautas de dezembro.</h3>
+                <p>
+                  Separe as tarefas de cada cliente entre criação, aprovação e
+                  publicação. Quando alguém pedir uma alteração, encontre no
+                  projeto a peça e o escopo combinado.
+                </p>
+                <div class="module-tags">
+                  <span>Projetos</span><span>Kanban</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-trafego"
+              hidden
+              aria-label="Gestão de tráfego"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/trafego.webp"
+                    alt="Exemplo de painel de anúncios com investimento, cliques e leads."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para gestão de tráfego</p>
+                <h3>O cliente quer saber se o anúncio funcionou.</h3>
+                <p>
+                  Abra a Gestão de Ads do Pro para consultar investimento,
+                  cliques e leads. Use o dashboard para acompanhar separadamente
+                  a receita recorrente dos seus contratos.
+                </p>
+                <div class="module-tags">
+                  <span>Gestão de Ads · Pro</span><span>Dashboard</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-personal"
+              hidden
+              aria-label="Personal trainer"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/personal.webp"
+                    alt="Post sobre organizar alunos, horários e mensalidades."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para personal trainer</p>
+                <h3>Horários de alunos e mensalidades à vista.</h3>
+                <p>
+                  Cadastre os alunos como clientes, marque as aulas na agenda e
+                  acompanhe a receita recorrente. O histórico facilita retomar o
+                  combinado em cada renovação.
+                </p>
+                <div class="module-tags">
+                  <span>Clientes</span><span>Agenda</span>
+                </div>
+              </div>
+            </article>
+            <article
+              class="profile-panel"
+              id="caso-video"
+              hidden
+              aria-label="Filmmaker"
+            >
+              <div class="profile-poster">
+                <button
+                  type="button"
+                  class="poster-open"
+                  aria-haspopup="dialog"
+                >
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="600"
+                    height="750"
+                    src="/assets/profissoes/video.webp"
+                    alt="Escopo de um vídeo com diárias, locações e revisões."
+                  /><span>Ampliar post</span>
+                </button>
+              </div>
+              <div class="profile-copy">
+                <p class="eyebrow">Plify para filmmaker</p>
+                <h3>Quanto trabalho cabe em um “vídeo rapidinho”?</h3>
+                <p>
+                  Detalhe diárias, locações, versões e revisões antes de enviar
+                  o link. Com os prazos no contrato, você pode planejar a
+                  gravação e a entrega das versões no projeto.
+                </p>
+                <div class="module-tags">
+                  <span>Propostas</span><span>Projetos</span>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -430,7 +840,11 @@
         <div class="brand-copy">
           <p class="label">Personalização no Pro</p>
           <h2 id="brand-demo-title">Seu painel com a sua marca.</h2>
-          <p>Escolha um exemplo para experimentar combinações de logo e cor.</p>
+          <p>
+            No Pro, você escolhe entre quatro modelos de proposta e personaliza
+            o dashboard com logo e cores. Toque em uma das marcas de exemplo
+            para testar a mudança.
+          </p>
         </div>
         <div class="identity-demo" data-brand="nimbo">
           <div class="identity-screen" aria-live="polite" aria-atomic="true">
@@ -477,7 +891,6 @@
           <p class="fictional-note">Simulação com marcas fictícias.</p>
         </div>
       </section>
-
       <section
         class="section pricing-section"
         id="planos"
@@ -487,7 +900,7 @@
           <div class="section-intro panel-intro">
             <div>
               <p class="label"><i aria-hidden="true"></i> Assinatura mensal</p>
-              <h2 id="pricing-title">Escolha seu plano.</h2>
+              <h2 id="pricing-title">Quanto custa usar a Plify?</h2>
             </div>
             <p>
               Comece pelo volume de clientes, propostas e contratos que você
@@ -517,7 +930,9 @@
             </article>
             <article class="price-card pro-card reveal">
               <h3>Pro</h3>
-              <p class="price-lead">Para profissionalizar e escalar.</p>
+              <p class="price-lead">
+                Para atender mais clientes com a sua marca.
+              </p>
               <p class="price"><span>R$</span>89,90<small>/mês</small></p>
               <a
                 class="button primary"
@@ -544,10 +959,9 @@
           </p>
         </div>
       </section>
-
       <section class="section faq-section wrap" aria-labelledby="faq-title">
         <div class="faq-heading">
-          <h2 id="faq-title">Dúvidas<br />frequentes.</h2>
+          <h2 id="faq-title">Antes de começar.</h2>
         </div>
         <div class="faq-list">
           <details>
@@ -558,8 +972,8 @@
             </summary>
             <p>
               Você compartilha um link para o cliente abrir a proposta. Na
-              demonstração desta página, use “Abrir exemplo” para experimentar
-              esse formato.
+              demonstração desta página, use “Abrir proposta de exemplo” para
+              experimentar esse formato.
             </p>
           </details>
           <details>
@@ -612,36 +1026,40 @@
               Posso acessar pelo celular?<span aria-hidden="true">+</span>
             </summary>
             <p>
-              A Plify é uma plataforma web. A disponibilidade dos recursos e a
-              experiência de uso dependem da versão contratada e do dispositivo.
+              Sim. A Plify abre no navegador do celular ou do computador. Você
+              pode mostrar a proposta durante uma reunião e voltar ao painel
+              pelo computador.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Como começo se já tenho clientes?<span aria-hidden="true">+</span>
+            </summary>
+            <p>
+              Comece por um cliente ativo. Cadastre o contato, organize a
+              proposta e o contrato e marque a próxima entrega na agenda. Depois
+              acrescente os demais clientes à carteira.
             </p>
           </details>
         </div>
       </section>
-
-      <section class="final-cta" aria-labelledby="final-title">
-        <div class="wrap final-inner">
-          <h2 id="final-title">
-            Pronto para enviar<br />sua próxima proposta?
-          </h2>
-          <a class="button neutral" href="https://www.plify360.com.br/cadastro"
-            >Criar minha conta
-            <span aria-hidden="true"
-              ><b class="arrow-mark" aria-hidden="true"></b></span
-          ></a>
+      <section class="final-cta">
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Comece por um cliente</p>
+            <h2>Sua próxima proposta<br />pode ser um link.</h2>
+          </div>
+          <a class="button paper" href="https://www.plify360.com.br/cadastro"
+            >Criar minha conta <span aria-hidden="true">↗</span></a
+          >
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
       <div class="wrap foot">
         <a class="brand" href="#inicio" aria-label="Plify, início"
-          ><img
-            src="/assets/plify-logo.webp"
-            alt="Plify"
-            width="595"
-            height="283"
-        /></a>
+          ><span class="wordmark" aria-hidden="true">Plify<b>.</b></span></a
+        >
         <p>© 2026 Plify</p>
         <div>
           <a href="https://www.plify360.com.br/suporte">Suporte</a
@@ -651,6 +1069,19 @@
         </div>
       </div>
     </footer>
+    <dialog
+      class="poster-dialog"
+      id="post-ampliado"
+      aria-labelledby="poster-title"
+    >
+      <div class="dialog-heading">
+        <h2 id="poster-title">Post da Plify</h2>
+        <button type="button" class="poster-close" aria-label="Fechar post">
+          ×
+        </button>
+      </div>
+      <img id="poster-image" alt="" width="600" height="750" />
+    </dialog>
     <dialog id="demo-dialog" aria-labelledby="demo-title">
       <div class="dialog-heading">
         <h2 id="demo-title">Conheça a Plify por dentro.</h2>
@@ -690,8 +1121,8 @@
         </button>
       </div>
       <div class="sample-cover">
-        <p>Consultoria de negócios</p>
-        <h2 id="sample-title">Plano de ação.</h2>
+        <p>Proposta para Casa Brava</p>
+        <h2 id="sample-title">Identidade visual.</h2>
         <div class="paper-fan" aria-hidden="true">
           <i style="--fold: 0"></i><i style="--fold: 1"></i
           ><i style="--fold: 2"></i><i style="--fold: 3"></i
@@ -708,12 +1139,12 @@
         <p>Um exemplo fictício de como apresentar seus serviços por link.</p>
         <h3>Escopo do serviço</h3>
         <ul>
-          <li>Reunião para entender as prioridades do negócio</li>
-          <li>Plano de ação com atividades e responsáveis</li>
-          <li>Encontro de acompanhamento das entregas</li>
+          <li>Briefing e pesquisa de referências</li>
+          <li>Criação da marca e de suas aplicações</li>
+          <li>Duas rodadas de revisão e entrega dos arquivos</li>
         </ul>
         <div class="sample-total">
-          <span>Investimento do exemplo</span><strong>R$ 1.800,00</strong>
+          <span>Investimento do exemplo</span><strong>R$ 4.800,00</strong>
         </div>
         <button class="button neutral" data-copy type="button">
           Copiar link do exemplo

@@ -41,7 +41,7 @@
       alt: "Tela real do dashboard da Plify com clientes, propostas, contratos e gráficos.",
       title: "Clientes e faturamento",
       description:
-        "Acompanhe a receita do mês, a receita recorrente, a evolução do faturamento e a distribuição de clientes.",
+        "Veja o total de clientes e contratos finalizados ao lado da receita do mês. Os gráficos mostram como o faturamento evoluiu e quanto vem de clientes pontuais ou recorrentes.",
     },
     propostas: {
       image: "/assets/screens/propostas.webp",
@@ -50,7 +50,7 @@
       alt: "Tela real de propostas comerciais da Plify.",
       title: "Propostas comerciais",
       description:
-        "Reúna suas propostas e apresente os serviços ao cliente por link.",
+        "Consulte as propostas salvas, encontre a versão de cada cliente e recupere o link para enviar novamente.",
     },
     contratos: {
       image: "/assets/screens/contratos.webp",
@@ -59,7 +59,7 @@
       alt: "Tela real de documentos e assinaturas da Plify.",
       title: "Contratos e assinaturas",
       description:
-        "Visualize contratos finalizados, pendentes de assinatura e seus documentos.",
+        "Confira quais documentos aguardam assinatura e quais já foram finalizados. Abra o contrato para retomar os prazos e o valor combinado com o cliente.",
     },
   };
   const tabs = [...document.querySelectorAll('[role="tab"][data-screen]')];
@@ -246,239 +246,490 @@
     });
   }
 
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const motionToggle = document.querySelector(".motion-toggle");
-  const cinema = document.querySelector(".cinema");
-  const film = cinema.querySelector(".model-film");
-  const art = cinema.querySelector(".scene-art");
-  const poster = art.querySelector("img");
-  const chapterButtons = [...cinema.querySelectorAll("[data-chapter-choice]")];
-  const chapters = {
-    propostas: [
-      "01",
-      "Propostas",
-      "por link.",
-      "Seu cliente abre a proposta em um link que você pode compartilhar.",
-    ],
-    contratos: [
-      "02",
-      "Contratos",
-      "em dia.",
-      "Veja quais documentos já foram finalizados e quais aguardam assinatura.",
-    ],
-    faturamento: [
-      "03",
-      "Receita",
-      "à vista.",
-      "Consulte a evolução do faturamento e acompanhe a receita dos seus clientes.",
-    ],
-  };
-  const visibleEffects = new Set();
-  let stageVisible = false;
-  let paused = false;
-  let scrollFrame = 0;
-  let selected = "propostas";
-  const stageTitle = cinema.querySelector(".scene-title");
-  const sceneExplore = cinema.querySelector(".scene-explore");
-  const manualCopy = cinema.querySelector("[data-copy]");
-  const finePointer = matchMedia("(pointer:fine)");
-  const dataSaver = navigator.connection?.saveData === true;
-  function canMove() {
-    return !paused && !reducedMotion.matches;
+  const steps = [
+    {
+      module: "Clientes",
+      title: "O primeiro contato já tem lugar.",
+      description:
+        "Casa Brava pediu um orçamento de identidade visual. Guarde o contato, o que a cliente pediu e qual será o próximo passo no seu pipeline de vendas.",
+      action: "Montar a proposta",
+      model: "propostas",
+      sheet: [
+        "Ficha do cliente",
+        "Contato comercial",
+        "Casa Brava",
+        "Projeto de identidade visual",
+        "Contato registrado",
+        "Hoje",
+        "Próxima ação",
+        "Preparar proposta",
+        "Em negociação",
+        "Briefing recebido",
+      ],
+    },
+    {
+      module: "Propostas",
+      title: "O combinado cabe em um link.",
+      description:
+        "Liste as entregas, o investimento e as rodadas de revisão. A proposta fica salva com a cliente e o mesmo link pode ser enviado de novo quando ela precisar.",
+      action: "Simular aprovação",
+      model: "propostas",
+      sheet: [
+        "Proposta comercial",
+        "Proposta para Casa Brava",
+        "Identidade visual",
+        "Briefing, marca e aplicações",
+        "Investimento",
+        "R$ 4.800",
+        "Revisões incluídas",
+        "2 rodadas",
+        "Aguardando aprovação",
+        "Link pronto para enviar",
+      ],
+    },
+    {
+      module: "Contratos",
+      title: "Da aprovação à assinatura.",
+      description:
+        "Com a proposta aprovada, prepare o contrato com os prazos e o valor acordado. Acompanhe quem ainda precisa assinar e consulte o documento finalizado na plataforma.",
+      action: "Simular assinatura",
+      model: "contratos",
+      sheet: [
+        "Documentos e assinaturas",
+        "Contrato de prestação de serviços",
+        "Casa Brava",
+        "Identidade visual e aplicações",
+        "Valor contratado",
+        "R$ 4.800",
+        "Prazo do projeto",
+        "30 dias",
+        "Aguardando assinatura",
+        "Proposta aprovada",
+      ],
+    },
+    {
+      module: "Faturamento",
+      title: "O resultado aparece no painel.",
+      description:
+        "Neste exemplo, você fechou um projeto pontual de R$ 4.800. No dashboard, acompanhe contratos finalizados, clientes e receitas pontuais ou recorrentes ao longo dos meses.",
+      action: "Recomeçar exemplo",
+      model: "faturamento",
+      sheet: [
+        "Dashboard de clientes",
+        "Valor contratado no exemplo",
+        "R$ 4.800",
+        "Projeto pontual de Casa Brava",
+        "Contratos finalizados",
+        "1",
+        "Tipo de cliente",
+        "Pontual",
+        "Contrato assinado",
+        "Projeto confirmado",
+      ],
+    },
+  ];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const stage = document.querySelector(".workbench");
+  const art = stage.querySelector(".flow-art");
+  const film = stage.querySelector(".model-film");
+  const sculpture = stage.querySelector(".flow-object");
+  const flowButtons = [...stage.querySelectorAll("[data-step]")];
+  const stageFields = [
+    "sheet-module",
+    "sheet-kicker",
+    "sheet-title",
+    "sheet-desc",
+    "sheet-row-1",
+    "sheet-value-1",
+    "sheet-row-2",
+    "sheet-value-2",
+    "sheet-status",
+    "signal-text",
+  ].map((id) => document.getElementById(id));
+  const pauseButton = stage.querySelector(".motion-toggle");
+  let current = 0,
+    stageVisible = false,
+    manualPause = false;
+  const canMove = () => !reduced.matches && !manualPause;
+  function replayClass(element, name) {
+    if (!canMove()) return;
+    element.classList.remove(name);
+    void element.offsetWidth;
+    element.classList.add(name);
   }
-  function updateFilm() {
-    if (!canMove() || !stageVisible || document.hidden || dataSaver) {
+  function syncFilm() {
+    if (
+      !canMove() ||
+      !stageVisible ||
+      document.hidden ||
+      document.body.classList.contains("dialog-open") ||
+      navigator.connection?.saveData
+    ) {
       film.pause();
       return;
     }
-    if (film.dataset.chapter !== selected) {
-      film.dataset.chapter = selected;
-      film.src = "/assets/cenas/" + selected + ".mp4";
+    const model = steps[current].model;
+    if (film.dataset.model !== model) {
+      film.dataset.model = model;
+      film.src = "/assets/cenas/" + model + ".mp4";
     }
     film.play().catch(() => {});
   }
   film.addEventListener("playing", () => {
-    if (film.dataset.chapter === selected) art.classList.add("playing");
+    if (film.dataset.model === steps[current].model)
+      sculpture.classList.add("playing");
   });
-  film.addEventListener("error", () => art.classList.remove("playing"));
-  function showChapter(id) {
-    if (id === selected || !chapters[id]) return;
-    selected = id;
-    const [number, main, accent, detail] = chapters[id];
-    cinema.dataset.chapter = id;
-    cinema.querySelector(".scene-count span").textContent = number;
-    stageTitle.firstChild.textContent = main + " ";
-    stageTitle.querySelector("em").textContent = accent;
-    cinema.querySelector(".scene-detail").textContent = detail;
-    for (const choice of chapterButtons)
-      choice.setAttribute(
-        "aria-pressed",
-        String(choice.dataset.chapterChoice === id),
-      );
-    art.classList.remove("playing");
-    film.pause();
-    poster.src = "/assets/cenas/" + id + ".webp";
-    exampleLink.hidden = manualCopy.hidden = id !== "propostas";
-    cinema.querySelector(".copy-fallback")?.remove();
-    sceneExplore.hidden = id === "propostas";
-    sceneExplore.dataset.screenLink =
-      id === "faturamento" ? "dashboard" : "contratos";
-    sceneExplore.textContent =
-      id === "faturamento" ? "Explorar dashboard" : "Explorar contratos";
-    if (canMove()) {
-      cinema.classList.remove("changed");
-      void cinema.offsetWidth;
-      cinema.classList.add("changed");
-    }
-    updateFilm();
-  }
-  for (const [index, button] of chapterButtons.entries()) {
-    button.addEventListener("click", () =>
-      showChapter(button.dataset.chapterChoice),
+  film.addEventListener("error", () => sculpture.classList.remove("playing"));
+  function selectStep(index) {
+    if (index === current) return;
+    const step = steps[index],
+      previousModel = steps[current].model;
+    current = index;
+    stage.dataset.currentStep = String(index);
+    document.getElementById("flow-index").textContent =
+      "Etapa " + (index + 1) + " de 4 · " + step.module;
+    document.getElementById("demo-flow-title").textContent = step.title;
+    document.getElementById("flow-description").textContent = step.description;
+    document.getElementById("flow-next").firstChild.textContent =
+      step.action + " ";
+    stageFields.forEach((field, i) => (field.textContent = step.sheet[i]));
+    flowButtons.forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(i === index)),
     );
-    button.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    document.getElementById("step-live").textContent =
+      "Etapa " + (index + 1) + " de 4. " + step.title;
+    if (previousModel !== step.model) {
+      film.pause();
+      sculpture.classList.remove("playing");
+      stage.querySelector(".scene-poster").src =
+        "/assets/cenas/" + step.model + ".webp";
+    }
+    replayClass(stage, "changed");
+    syncFilm();
+  }
+  flowButtons.forEach((b, i) => {
+    b.addEventListener("click", () => selectStep(i));
+    b.addEventListener("keydown", (e) => {
+      if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
       e.preventDefault();
       const next =
-        chapterButtons[(index + (e.key === "ArrowLeft" ? 2 : 1)) % 3];
-      next.focus();
-      next.click();
+        e.key === "Home"
+          ? 0
+          : e.key === "End"
+            ? steps.length - 1
+            : (i + (e.key === "ArrowRight" ? 1 : steps.length - 1)) %
+              steps.length;
+      flowButtons[next].focus();
+      selectStep(next);
     });
-  }
-  function setMotion() {
-    motionToggle.hidden = reducedMotion.matches;
-    document.body.classList.toggle("motion-paused", paused);
-    motionToggle.setAttribute("aria-pressed", String(paused));
-    const label = paused ? "Retomar animações" : "Pausar animações";
-    motionToggle.setAttribute("aria-label", label);
-    motionToggle.title = label;
-    if (!canMove()) {
-      art.style.removeProperty("--look-x");
-      art.style.removeProperty("--look-y");
-      art.style.removeProperty("--lift");
+  });
+  document
+    .getElementById("flow-next")
+    .addEventListener("click", () => selectStep((current + 1) % steps.length));
+  let touchOrigin;
+  art.addEventListener("pointerdown", (e) => {
+    if (e.isPrimary && e.pointerType === "touch")
+      touchOrigin = { x: e.clientX, y: e.clientY };
+  });
+  art.addEventListener("pointercancel", () => {
+    touchOrigin = null;
+  });
+  art.addEventListener("pointerup", (e) => {
+    if (!touchOrigin || e.pointerType !== "touch") return;
+    const dx = e.clientX - touchOrigin.x,
+      dy = e.clientY - touchOrigin.y;
+    touchOrigin = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > 1.5 * Math.abs(dy))
+      selectStep((current + (dx < 0 ? 1 : steps.length - 1)) % steps.length);
+  });
+  art.addEventListener("pointermove", (e) => {
+    if (!canMove() || e.pointerType !== "mouse") return;
+    const box = art.getBoundingClientRect();
+    art.style.setProperty(
+      "--tilt-x",
+      (((e.clientX - box.left) / box.width) * 12 - 6).toFixed(1) + "px",
+    );
+    art.style.setProperty(
+      "--rise",
+      (((e.clientY - box.top) / box.height) * 6 - 3).toFixed(1) + "px",
+    );
+  });
+  art.addEventListener("pointerleave", () => {
+    art.style.removeProperty("--tilt-x");
+    art.style.removeProperty("--rise");
+  });
+  const canvas = document.querySelector(".mesh"),
+    ctx = canvas.getContext("2d");
+  let width = 0,
+    height = 0,
+    frame = 0,
+    last = 0,
+    clock = 0,
+    heroVisible = true;
+  function drawWaves() {
+    if (!ctx || !width) return;
+    ctx.clearRect(0, 0, width, height);
+    const mobile = width < 600,
+      mid = height * (mobile ? 0.34 : 0.47),
+      amp = height * (mobile ? 0.18 : 0.23);
+    const lines = mobile ? 32 : 52,
+      segments = mobile ? 76 : 136;
+    const band = ctx.createLinearGradient(0, 0, width, 0);
+    band.addColorStop(0, "#ff5656");
+    band.addColorStop(0.2, "#dc2625");
+    band.addColorStop(0.4, "#681118");
+    band.addColorStop(0.51, "#4b1014");
+    band.addColorStop(0.72, "#ac1a21");
+    band.addColorStop(1, "#ff4545");
+    ctx.strokeStyle = band;
+    for (let r = 0; r < lines; r++) {
+      const v = r / (lines - 1),
+        s = v - 0.5;
+      ctx.beginPath();
+      for (let k = 0; k <= segments; k++) {
+        const u = k / segments,
+          x = u * width,
+          edge = Math.pow(Math.abs(u - 0.5) * 2, 0.8);
+        const ridge =
+          0.57 * Math.sin(u * 6.5 + clock * 0.42 + s * 1.06) +
+          0.43 * Math.sin(u * 10.2 - clock * 0.34 + s * 1.7);
+        const profile =
+          mid + amp * (ridge * (0.32 + edge) + 0.79 * (1 - edge) + 0.4 * edge);
+        const twist =
+          s *
+          amp *
+          (0.18 + edge * 0.85) *
+          Math.sin(1.3 + u * 10 + clock * 0.22);
+        const y = profile + twist + s * s * amp * (0.4 + edge);
+        if (k === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.globalAlpha = 0.2 + 0.66 * Math.pow(Math.abs(v - 0.5) * 2, 2.5);
+      ctx.lineWidth = r % 12 === 0 ? 1.5 : 0.74;
+      ctx.stroke();
     }
-    visibleEffects.forEach((el) => el.classList.toggle("on-stage", canMove()));
-    updateFilm();
+    ctx.globalAlpha = 1;
   }
-  motionToggle.addEventListener("click", () => {
-    paused = !paused;
-    setMotion();
-  });
-  reducedMotion.addEventListener("change", setMotion);
-  document.addEventListener("visibilitychange", updateFilm);
-  function positionArt() {
-    scrollFrame = 0;
-    if (!canMove() || !stageVisible) return;
-    const top = cinema.getBoundingClientRect().top;
-    const delta = Math.max(-1, Math.min(1, -top / window.innerHeight));
-    art.style.setProperty("--lift", (delta * 12).toFixed(1) + "px");
+  function tick(now) {
+    frame = 0;
+    if (!canMove() || document.hidden || !heroVisible || !ctx) {
+      last = 0;
+      return;
+    }
+    if (!last || now - last >= 45) {
+      clock += last ? Math.min((now - last) / 1000, 0.12) : 0;
+      last = now;
+      drawWaves();
+    }
+    frame = requestAnimationFrame(tick);
   }
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!scrollFrame && stageVisible && canMove())
-        scrollFrame = requestAnimationFrame(positionArt);
-    },
-    { passive: true },
-  );
-  cinema.addEventListener("pointermove", (event) => {
-    if (!finePointer.matches || !canMove()) return;
-    const bounds = cinema.getBoundingClientRect();
-    const dx = (event.clientX - bounds.left) / bounds.width - 0.5;
-    art.style.setProperty("--look-x", (dx * 16).toFixed(1) + "px");
-    art.style.setProperty("--look-y", (dx * 7).toFixed(1) + "deg");
+  function syncCanvas() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    last = 0;
+    drawWaves();
+    if (canMove() && !document.hidden && heroVisible && ctx)
+      frame = requestAnimationFrame(tick);
+  }
+  function sizeCanvas() {
+    if (!ctx) return;
+    const box = canvas.getBoundingClientRect();
+    width = Math.round(box.width);
+    height = Math.round(box.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWaves();
+  }
+  sizeCanvas();
+  if (window.ResizeObserver) new ResizeObserver(sizeCanvas).observe(canvas);
+  else window.addEventListener("resize", sizeCanvas);
+  function syncMotion() {
+    pauseButton.hidden = reduced.matches;
+    document.body.classList.toggle("motion-paused", manualPause);
+    pauseButton.setAttribute("aria-pressed", String(manualPause));
+    pauseButton.title = manualPause ? "Retomar animações" : "Pausar animações";
+    pauseButton.setAttribute("aria-label", pauseButton.title);
+    syncCanvas();
+    syncFilm();
+  }
+  pauseButton.addEventListener("click", () => {
+    manualPause = !manualPause;
+    syncMotion();
   });
-  cinema.addEventListener("pointerleave", () => {
-    art.style.removeProperty("--look-x");
-    art.style.removeProperty("--look-y");
+  reduced.addEventListener("change", syncMotion);
+  document.addEventListener("visibilitychange", syncMotion);
+  new MutationObserver(syncFilm).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
   });
-  const revealTargets = [
+  const blocks = [
     ...document.querySelectorAll(
-      ".explorer-copy,.screen-panel,.featured-resource,.resource-list article,.identity-demo,.price-card",
+      ".tool-card,.section-head,.price-card,.identity-demo,.screen-panel,.toolkit",
     ),
   ];
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          const el = entry.target;
-          if (el === cinema) {
+        entries.forEach((entry) => {
+          if (entry.target === stage) {
             stageVisible = entry.isIntersecting;
-            positionArt();
-            updateFilm();
-            continue;
+            syncFilm();
+            return;
+          }
+          if (entry.target === canvas) {
+            heroVisible = entry.isIntersecting;
+            syncCanvas();
+            return;
           }
           if (entry.isIntersecting) {
-            visibleEffects.add(el);
-            if (canMove() && !el.dataset.revealed)
-              el.classList.add("reveal-now");
-            el.dataset.revealed = "true";
-          } else visibleEffects.delete(el);
-          el.classList.toggle("on-stage", entry.isIntersecting && canMove());
-        }
+            if (canMove()) entry.target.classList.add("revealed");
+            observer.unobserve(entry.target);
+          }
+        });
       },
-      { threshold: 0.07 },
+      { threshold: 0.04 },
     );
-    [cinema, ...revealTargets].forEach((el) => observer.observe(el));
-  } else {
-    stageVisible = true;
-  }
-  setMotion();
-
-  const stage = cinema.querySelector(".cinema-stage");
-  let touchStart;
-  stage.addEventListener("pointerdown", (event) => {
-    if (
-      event.pointerType === "touch" &&
-      event.isPrimary &&
-      !event.target.closest("a,button,input")
-    ) {
-      touchStart = { x: event.clientX, y: event.clientY };
-    }
+    [stage, canvas, ...blocks].forEach((el) => observer.observe(el));
+  } else stageVisible = true;
+  syncMotion();
+  const profileButtons = [...document.querySelectorAll("[data-profile]")];
+  for (const choice of profileButtons)
+    choice.addEventListener("click", () => {
+      for (const button of profileButtons) {
+        const active = choice === button,
+          panel = document.getElementById(button.getAttribute("aria-controls"));
+        button.setAttribute("aria-pressed", String(active));
+        panel.hidden = !active;
+        if (active) replayClass(panel, "switched");
+      }
+    });
+  const board = document.querySelector(".kanban"),
+    advance = document.getElementById("advance-task");
+  const boardLabels = [
+      "Mover para revisão",
+      "Marcar como entregue",
+      "Recomeçar exemplo",
+    ],
+    stages = ["A fazer", "Em revisão", "Entregue"];
+  let column = 0;
+  advance.addEventListener("click", () => {
+    column = (column + 1) % 3;
+    board.dataset.column = column;
+    advance.textContent = boardLabels[column];
+    document.getElementById("board-live").textContent =
+      "Carrossel de Natal. Etapa: " + stages[column] + ".";
   });
-  stage.addEventListener("pointercancel", () => {
-    touchStart = null;
-  });
-  stage.addEventListener("pointerup", (event) => {
-    if (!touchStart || event.pointerType !== "touch") return;
-    const dx = event.clientX - touchStart.x;
-    const dy = event.clientY - touchStart.y;
-    touchStart = null;
-    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-    const index = chapterButtons.findIndex(
-      (button) => button.dataset.chapterChoice === selected,
-    );
-    showChapter(
-      chapterButtons[(index + (dx < 0 ? 1 : 2)) % 3].dataset.chapterChoice,
-    );
-  });
-
-  const revenueExamples = {
+  const amounts = {
     pontual: [1150, 1900, 1500, 2800, 2000, 3250],
     recorrente: [900, 1200, 1500, 1850, 2150, 2400],
   };
-  const money = new Intl.NumberFormat("pt-BR", {
+  const currency = new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
-    maximumFractionDigits: 0,
     minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
   });
   const revenueButtons = [...document.querySelectorAll("[data-revenue]")];
-  const bars = [...document.querySelectorAll(".micro-chart i")];
-  revenueButtons.forEach((button) => {
+  revenueButtons.forEach((b) =>
+    b.addEventListener("click", () => {
+      const key = b.dataset.revenue,
+        values = amounts[key],
+        total = currency.format(values.reduce((a, n) => a + n, 0));
+      revenueButtons.forEach((x) =>
+        x.setAttribute("aria-pressed", String(x === b)),
+      );
+      document
+        .querySelectorAll(".bars i")
+        .forEach((el, i) =>
+          el.style.setProperty("--h", (values[i] / 3500) * 100 + "%"),
+        );
+      document.getElementById("money").textContent = total;
+      document.getElementById("money-live").textContent =
+        "Receita " + key + " de exemplo: " + total + ".";
+    }),
+  );
+  const posterDialog = document.getElementById("post-ampliado");
+  let posterOpener;
+  for (const button of document.querySelectorAll(".poster-open")) {
+    const panel = button.closest(".profile-panel");
+    button.setAttribute(
+      "aria-label",
+      "Ampliar post de " + panel.getAttribute("aria-label"),
+    );
     button.addEventListener("click", () => {
-      const months = revenueExamples[button.dataset.revenue];
-      revenueButtons.forEach((option) =>
-        option.setAttribute("aria-pressed", String(option === button)),
-      );
-      bars.forEach((bar, index) =>
-        bar.style.setProperty("--bar", (months[index] / 3500) * 100 + "%"),
-      );
-      document.querySelector(".chart-total").textContent = money.format(
-        months.reduce((sum, value) => sum + value, 0),
-      );
+      posterOpener = button;
+      const original = button.querySelector("img"),
+        large = document.getElementById("poster-image");
+      large.src = original.src;
+      large.alt = original.alt;
+      document.getElementById("poster-title").textContent =
+        "Plify para " + panel.getAttribute("aria-label");
+      posterDialog.showModal();
+      document.body.classList.add("dialog-open");
     });
+  }
+  posterDialog
+    .querySelector(".poster-close")
+    .addEventListener("click", () => posterDialog.close());
+  posterDialog.addEventListener("click", (event) => {
+    if (event.target !== posterDialog) return;
+    const rect = posterDialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+      posterDialog.close();
   });
+  posterDialog.addEventListener("close", () => {
+    document.body.classList.remove("dialog-open");
+    posterOpener?.focus({ preventScroll: true });
+  });
+  const conversations = [
+    {
+      question: "“Pode me mandar o orçamento de novo?”",
+      answer: "Recupere a proposta pelo cliente.",
+      help: "Abra as propostas salvas de Casa Brava e compartilhe o mesmo link com as entregas e o investimento.",
+      screen: "propostas",
+      link: "Ver tela de propostas",
+    },
+    {
+      question: "“Mais uma alteração está incluída?”",
+      answer: "Consulte o escopo que os dois assinaram.",
+      help: "Na lista de contratos finalizados, abra o documento da cliente. Nesse projeto, a proposta prevê duas rodadas de revisão.",
+      screen: "contratos",
+      link: "Ver tela de contratos",
+    },
+    {
+      question: "“Qual foi a mensalidade combinada?”",
+      answer: "Confira o valor e acompanhe a recorrência.",
+      help: "Consulte o valor no contrato do cliente. No dashboard, acompanhe a receita recorrente da carteira separada dos projetos pontuais.",
+      screen: "dashboard",
+      link: "Ver tela do dashboard",
+    },
+  ];
+  const conversationButtons = [
+    ...document.querySelectorAll("[data-conversation]"),
+  ];
+  for (const button of conversationButtons)
+    button.addEventListener("click", () => {
+      const item = conversations[Number(button.dataset.conversation)];
+      conversationButtons.forEach((choice) =>
+        choice.setAttribute("aria-pressed", String(choice === button)),
+      );
+      document.getElementById("client-question").textContent = item.question;
+      document.getElementById("client-answer").textContent = item.answer;
+      document.getElementById("client-help").textContent = item.help;
+      const link = document.getElementById("client-screen");
+      link.dataset.screenLink = item.screen;
+      link.textContent = item.link;
+      replayClass(document.querySelector(".inbox-demo"), "show-answer");
+      document.getElementById("conversation-live").textContent =
+        item.question + " " + item.answer;
+    });
   const identities = {
     nimbo: ["nimbo.", "Consultoria de negócios"],
     norte: ["NORTE", "Criação e estratégia"],
@@ -491,6 +742,7 @@
     choice.addEventListener("click", () => {
       const id = choice.dataset.brandChoice;
       sample.dataset.brand = id;
+      replayClass(sample, "brand-flip");
       for (const item of choices)
         item.setAttribute("aria-pressed", String(item === choice));
       document.getElementById("identity-name").textContent = identities[id][0];
