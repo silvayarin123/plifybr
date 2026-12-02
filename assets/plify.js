@@ -138,42 +138,73 @@
   const dialog = document.getElementById("demo-dialog");
   const video = document.getElementById("demo-video");
   const introVideo = document.getElementById("intro-video");
-  const filmCover = document.querySelector(".film-cover");
+  const soundButton = document.querySelector(".cinema-audio");
   const fallback = document.querySelector(".film-fallback");
-  introVideo.controls = false;
-  filmCover.hidden = false;
-  filmCover.addEventListener("click", () => {
-    introVideo.controls = true;
-    introVideo.muted = false;
-    introVideo.play().then(() => {
-      introVideo.focus({ preventScroll: true });
-    }).catch(() => {
-      filmCover.hidden = true;
-      fallback.hidden = false;
-    });
+  let needsPlay = false;
+  let autoAttempted = false;
+
+  function updateSoundButton() {
+    soundButton.textContent = needsPlay ? "Reproduzir com som" :
+      introVideo.muted || introVideo.volume === 0 ? "Ativar som" : "Silenciar";
+    soundButton.hidden = !!introVideo.error;
+    soundButton.dataset.audible = String(!introVideo.muted && introVideo.volume > 0 && !introVideo.paused);
+  }
+  function showMediaError() {
+    soundButton.hidden = true;
+    fallback.hidden = false;
+  }
+  async function startIntro() {
+    if (autoAttempted || document.hidden) return;
+    const rect = introVideo.getBoundingClientRect();
+    if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
+    autoAttempted = true;
+    try {
+      await introVideo.play();
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      if (error.name !== "NotAllowedError") return showMediaError();
+      introVideo.muted = true;
+      try {
+        await introVideo.play();
+      } catch (retryError) {
+        if (retryError.name === "AbortError") return;
+        if (retryError.name !== "NotAllowedError") return showMediaError();
+        needsPlay = true;
+      }
+    }
+    updateSoundButton();
+  }
+  soundButton.addEventListener("click", () => {
+    if (needsPlay || introVideo.muted || introVideo.volume === 0) {
+      introVideo.muted = false;
+      if (introVideo.volume === 0) introVideo.volume = 1;
+      introVideo.play().catch((error) => {
+        if (error.name !== "AbortError") {
+          needsPlay = true;
+          updateSoundButton();
+        }
+      });
+    } else introVideo.muted = true;
+    updateSoundButton();
   });
   introVideo.addEventListener("playing", () => {
-    filmCover.hidden = true;
+    needsPlay = false;
     fallback.hidden = true;
+    updateSoundButton();
   });
-  introVideo.addEventListener("ended", () => {
-    introVideo.controls = false;
-    filmCover.hidden = false;
-    filmCover.focus({ preventScroll: true });
-  });
-  introVideo.addEventListener("error", () => {
-    filmCover.hidden = true;
-    fallback.hidden = false;
-  });
+  for (const event of ["volumechange", "pause"]) introVideo.addEventListener(event, updateSoundButton);
+  introVideo.addEventListener("error", showMediaError);
+  introVideo.querySelector("source").addEventListener("error", showMediaError);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && !document.fullscreenElement &&
-          !introVideo.webkitDisplayingFullscreen && document.pictureInPictureElement !== introVideo)
-        introVideo.pause();
+      if (entry.isIntersecting) startIntro();
+      else if (!document.fullscreenElement && !introVideo.webkitDisplayingFullscreen &&
+               document.pictureInPictureElement !== introVideo) introVideo.pause();
     }).observe(introVideo);
-  }
+  } else startIntro();
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && document.pictureInPictureElement !== introVideo) introVideo.pause();
+    else if (!autoAttempted) startIntro();
   });
   let opener;
   const close = document.querySelector(".dialog-close");
@@ -500,100 +531,12 @@
     art.style.removeProperty("--tilt-x");
     art.style.removeProperty("--rise");
   });
-  const canvas = document.querySelector(".mesh"),
-    ctx = canvas.getContext("2d");
-  let width = 0,
-    height = 0,
-    frame = 0,
-    last = 0,
-    clock = 0,
-    heroVisible = true;
-  function drawWaves() {
-    if (!ctx || !width) return;
-    ctx.clearRect(0, 0, width, height);
-    const mobile = width < 600,
-      mid = height * (mobile ? 0.34 : 0.47),
-      amp = height * (mobile ? 0.18 : 0.23);
-    const lines = mobile ? 32 : 52,
-      segments = mobile ? 76 : 136;
-    const band = ctx.createLinearGradient(0, 0, width, 0);
-    band.addColorStop(0, "#ff5656");
-    band.addColorStop(0.2, "#dc2625");
-    band.addColorStop(0.4, "#681118");
-    band.addColorStop(0.51, "#4b1014");
-    band.addColorStop(0.72, "#ac1a21");
-    band.addColorStop(1, "#ff4545");
-    ctx.strokeStyle = band;
-    for (let r = 0; r < lines; r++) {
-      const v = r / (lines - 1),
-        s = v - 0.5;
-      ctx.beginPath();
-      for (let k = 0; k <= segments; k++) {
-        const u = k / segments,
-          x = u * width,
-          edge = Math.pow(Math.abs(u - 0.5) * 2, 0.8);
-        const ridge =
-          0.57 * Math.sin(u * 6.5 + clock * 0.42 + s * 1.06) +
-          0.43 * Math.sin(u * 10.2 - clock * 0.34 + s * 1.7);
-        const profile =
-          mid + amp * (ridge * (0.32 + edge) + 0.79 * (1 - edge) + 0.4 * edge);
-        const twist =
-          s *
-          amp *
-          (0.18 + edge * 0.85) *
-          Math.sin(1.3 + u * 10 + clock * 0.22);
-        const y = profile + twist + s * s * amp * (0.4 + edge);
-        if (k === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.globalAlpha = 0.2 + 0.66 * Math.pow(Math.abs(v - 0.5) * 2, 2.5);
-      ctx.lineWidth = r % 12 === 0 ? 1.5 : 0.74;
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-  function tick(now) {
-    frame = 0;
-    if (!canMove() || document.hidden || !heroVisible || !ctx) {
-      last = 0;
-      return;
-    }
-    if (!last || now - last >= 45) {
-      clock += last ? Math.min((now - last) / 1000, 0.12) : 0;
-      last = now;
-      drawWaves();
-    }
-    frame = requestAnimationFrame(tick);
-  }
-  function syncCanvas() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    last = 0;
-    drawWaves();
-    if (canMove() && !document.hidden && introVideo.paused && heroVisible && ctx)
-      frame = requestAnimationFrame(tick);
-  }
-  function sizeCanvas() {
-    if (!ctx) return;
-    const box = canvas.getBoundingClientRect();
-    width = Math.round(box.width);
-    height = Math.round(box.height);
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawWaves();
-  }
-  sizeCanvas();
-  if (window.ResizeObserver) new ResizeObserver(sizeCanvas).observe(canvas);
-  else window.addEventListener("resize", sizeCanvas);
   function syncMotion() {
     pauseButton.hidden = reduced.matches;
     document.body.classList.toggle("motion-paused", manualPause);
     pauseButton.setAttribute("aria-pressed", String(manualPause));
     pauseButton.title = manualPause ? "Retomar animações" : "Pausar animações";
     pauseButton.setAttribute("aria-label", pauseButton.title);
-    syncCanvas();
     syncFilm();
   }
   pauseButton.addEventListener("click", () => {
@@ -620,11 +563,6 @@
             syncFilm();
             return;
           }
-          if (entry.target === canvas) {
-            heroVisible = entry.isIntersecting;
-            syncCanvas();
-            return;
-          }
           if (entry.isIntersecting) {
             if (canMove()) entry.target.classList.add("revealed");
             observer.unobserve(entry.target);
@@ -633,14 +571,11 @@
       },
       { threshold: 0.04 },
     );
-    [stage, canvas, ...blocks].forEach((el) => observer.observe(el));
+    [stage, ...blocks].forEach((el) => observer.observe(el));
   } else stageVisible = true;
   syncMotion();
   for (const event of ["play", "pause"]) {
-    introVideo.addEventListener(event, () => {
-      syncCanvas();
-      syncFilm();
-    });
+    introVideo.addEventListener(event, syncFilm);
   }
   const profileButtons = [...document.querySelectorAll("[data-profile]")];
   const profileStage = document.querySelector(".profile-stage");

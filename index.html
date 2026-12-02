@@ -77,37 +77,31 @@
     </header>
     <main id="conteudo">
       <section class="hero" id="inicio" aria-labelledby="hero-title">
-        <canvas class="mesh" aria-hidden="true"></canvas>
-        <div class="horizon" aria-hidden="true"></div>
         <div class="launch wrap">
-          <p class="kicker"><i></i> Gestão para quem trabalha por conta</p>
-          <h1 id="hero-title">
-            <span>Do primeiro “oi”</span><strong>ao contrato assinado.</strong>
-          </h1>
-          <p>
-            Proposta por link, assinatura digital e faturamento no mesmo painel.
-            A Plify organiza o combinado com cada cliente e a próxima entrega da
-            sua agenda.
-          </p>
-          <figure class="intro-film" id="video" aria-label="Vídeo de apresentação da Plify">
-            <div class="film-surface">
-              <video id="intro-video" controls playsinline preload="none" width="1920" height="1080"
-                poster="/assets/capa-apresentacao.webp" aria-label="Apresentação da Plify, dublada e legendada em português">
-                <source src="/assets/apresentacao-plify.mp4" type="video/mp4" />
-                <a href="/assets/apresentacao-plify.mp4">Abrir o vídeo da Plify</a>
-              </video>
-              <button type="button" class="film-cover" hidden aria-label="Assistir à apresentação com som, 28 segundos">
-                <span class="film-control"><i class="film-play" aria-hidden="true"></i>Assistir com som</span>
-                <span class="film-duration" aria-hidden="true">0:28</span>
-              </button>
-            </div>
-            <figcaption class="film-fallback" hidden><a href="/assets/apresentacao-plify.mp4">Abrir o arquivo de vídeo</a></figcaption>
+          <figure class="intro-film" id="video" aria-label="Apresentação da Plify">
+            <video id="intro-video" controls playsinline preload="metadata" width="1920" height="1080"
+              poster="/assets/capa-apresentacao.webp" aria-label="Filme da Plify com narração e legendas em português">
+              <source src="/assets/apresentacao-plify.mp4" type="video/mp4" />
+              <a href="/assets/apresentacao-plify.mp4">Abrir o vídeo da Plify</a>
+            </video>
+            <figcaption class="cinema-caption">
+              <span>Plify em 28 segundos</span>
+              <button type="button" class="cinema-audio" hidden>Ativar som</button>
+              <a class="film-fallback" href="/assets/apresentacao-plify.mp4" hidden>Abrir vídeo</a>
+            </figcaption>
           </figure>
-          <div class="actions">
-            <a class="button primary" href="#demonstracao"
-              >Experimentar demonstração
-              <i class="down" aria-hidden="true"></i></a
-            ><a class="button glass" href="#planos">Ver planos</a>
+          <div class="launch-story">
+            <div>
+              <p class="kicker">Gestão para quem trabalha por conta</p>
+              <h1 id="hero-title"><span>Do primeiro “oi”</span> <strong>ao contrato assinado.</strong></h1>
+            </div>
+            <div class="launch-summary">
+              <p>Envie a proposta por link, colha a assinatura do cliente e acompanhe o faturamento no mesmo painel.</p>
+              <div class="actions">
+                <a class="button primary" href="#demonstracao">Explorar a Plify <span aria-hidden="true">↓</span></a>
+                <a class="button glass" href="#planos">Ver planos</a>
+              </div>
+            </div>
           </div>
         </div>
         <section
@@ -235,10 +229,9 @@
         <div class="wrap explorer">
           <div class="explorer-copy">
             <p class="label">Telas da plataforma</p>
-            <h2 id="product-title">Veja onde cada coisa fica.</h2>
+            <h2 id="product-title">Seu trabalho por dentro da Plify.</h2>
             <p>
-              Abra as telas de propostas, contratos e dashboard. Toque na imagem
-              para ler os detalhes em tamanho maior.
+              Escolha uma tela para ver como você envia a proposta, acompanha a assinatura e consulta o faturamento.
             </p>
             <div
               class="screen-tabs"
