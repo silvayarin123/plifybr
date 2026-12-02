@@ -75,6 +75,15 @@
       tab.tabIndex = active ? 0 : -1;
       if (active && focus) tab.focus();
     }
+    if (
+      screenshot.getAttribute("src") !== screen.image &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      !document.body.classList.contains("motion-paused")
+    ) {
+      screenshot.classList.remove("screen-switched");
+      void screenshot.offsetWidth;
+      screenshot.classList.add("screen-switched");
+    }
     screenshot.src = screen.image;
     const expand = document.getElementById("screen-expand");
     expand.href = screen.image;
@@ -239,18 +248,237 @@
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const motionToggle = document.querySelector(".motion-toggle");
-  motionToggle.hidden = reducedMotion.matches;
-  motionToggle.addEventListener("click", () => {
-    const paused = document.body.classList.toggle("motion-paused");
-    motionToggle.setAttribute("aria-pressed", String(paused));
-    motionToggle.textContent = paused
-      ? "Retomar movimento"
-      : "Pausar movimento";
+  const cinema = document.querySelector(".cinema");
+  const film = cinema.querySelector(".model-film");
+  const art = cinema.querySelector(".scene-art");
+  const poster = art.querySelector("img");
+  const chapterButtons = [...cinema.querySelectorAll("[data-chapter-choice]")];
+  const chapters = {
+    propostas: [
+      "01",
+      "Propostas",
+      "por link.",
+      "Seu cliente abre a proposta em um link que você pode compartilhar.",
+    ],
+    contratos: [
+      "02",
+      "Contratos",
+      "em dia.",
+      "Veja quais documentos já foram finalizados e quais aguardam assinatura.",
+    ],
+    faturamento: [
+      "03",
+      "Receita",
+      "à vista.",
+      "Consulte a evolução do faturamento e acompanhe a receita dos seus clientes.",
+    ],
+  };
+  const visibleEffects = new Set();
+  let stageVisible = false;
+  let paused = false;
+  let scrollFrame = 0;
+  let selected = "propostas";
+  const stageTitle = cinema.querySelector(".scene-title");
+  const sceneExplore = cinema.querySelector(".scene-explore");
+  const manualCopy = cinema.querySelector("[data-copy]");
+  const finePointer = matchMedia("(pointer:fine)");
+  const dataSaver = navigator.connection?.saveData === true;
+  function canMove() {
+    return !paused && !reducedMotion.matches;
+  }
+  function updateFilm() {
+    if (!canMove() || !stageVisible || document.hidden || dataSaver) {
+      film.pause();
+      return;
+    }
+    if (film.dataset.chapter !== selected) {
+      film.dataset.chapter = selected;
+      film.src = "/assets/cenas/" + selected + ".mp4";
+    }
+    film.play().catch(() => {});
+  }
+  film.addEventListener("playing", () => {
+    if (film.dataset.chapter === selected) art.classList.add("playing");
   });
-  reducedMotion.addEventListener("change", (event) => {
-    motionToggle.hidden = event.matches;
+  film.addEventListener("error", () => art.classList.remove("playing"));
+  function showChapter(id) {
+    if (id === selected || !chapters[id]) return;
+    selected = id;
+    const [number, main, accent, detail] = chapters[id];
+    cinema.dataset.chapter = id;
+    cinema.querySelector(".scene-count span").textContent = number;
+    stageTitle.firstChild.textContent = main + " ";
+    stageTitle.querySelector("em").textContent = accent;
+    cinema.querySelector(".scene-detail").textContent = detail;
+    for (const choice of chapterButtons)
+      choice.setAttribute(
+        "aria-pressed",
+        String(choice.dataset.chapterChoice === id),
+      );
+    art.classList.remove("playing");
+    film.pause();
+    poster.src = "/assets/cenas/" + id + ".webp";
+    exampleLink.hidden = manualCopy.hidden = id !== "propostas";
+    cinema.querySelector(".copy-fallback")?.remove();
+    sceneExplore.hidden = id === "propostas";
+    sceneExplore.dataset.screenLink =
+      id === "faturamento" ? "dashboard" : "contratos";
+    sceneExplore.textContent =
+      id === "faturamento" ? "Explorar dashboard" : "Explorar contratos";
+    if (canMove()) {
+      cinema.classList.remove("changed");
+      void cinema.offsetWidth;
+      cinema.classList.add("changed");
+    }
+    updateFilm();
+  }
+  for (const [index, button] of chapterButtons.entries()) {
+    button.addEventListener("click", () =>
+      showChapter(button.dataset.chapterChoice),
+    );
+    button.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const next =
+        chapterButtons[(index + (e.key === "ArrowLeft" ? 2 : 1)) % 3];
+      next.focus();
+      next.click();
+    });
+  }
+  function setMotion() {
+    motionToggle.hidden = reducedMotion.matches;
+    document.body.classList.toggle("motion-paused", paused);
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    const label = paused ? "Retomar animações" : "Pausar animações";
+    motionToggle.setAttribute("aria-label", label);
+    motionToggle.title = label;
+    if (!canMove()) {
+      art.style.removeProperty("--look-x");
+      art.style.removeProperty("--look-y");
+      art.style.removeProperty("--lift");
+    }
+    visibleEffects.forEach((el) => el.classList.toggle("on-stage", canMove()));
+    updateFilm();
+  }
+  motionToggle.addEventListener("click", () => {
+    paused = !paused;
+    setMotion();
+  });
+  reducedMotion.addEventListener("change", setMotion);
+  document.addEventListener("visibilitychange", updateFilm);
+  function positionArt() {
+    scrollFrame = 0;
+    if (!canMove() || !stageVisible) return;
+    const top = cinema.getBoundingClientRect().top;
+    const delta = Math.max(-1, Math.min(1, -top / window.innerHeight));
+    art.style.setProperty("--lift", (delta * 12).toFixed(1) + "px");
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollFrame && stageVisible && canMove())
+        scrollFrame = requestAnimationFrame(positionArt);
+    },
+    { passive: true },
+  );
+  cinema.addEventListener("pointermove", (event) => {
+    if (!finePointer.matches || !canMove()) return;
+    const bounds = cinema.getBoundingClientRect();
+    const dx = (event.clientX - bounds.left) / bounds.width - 0.5;
+    art.style.setProperty("--look-x", (dx * 16).toFixed(1) + "px");
+    art.style.setProperty("--look-y", (dx * 7).toFixed(1) + "deg");
+  });
+  cinema.addEventListener("pointerleave", () => {
+    art.style.removeProperty("--look-x");
+    art.style.removeProperty("--look-y");
+  });
+  const revealTargets = [
+    ...document.querySelectorAll(
+      ".explorer-copy,.screen-panel,.featured-resource,.resource-list article,.identity-demo,.price-card",
+    ),
+  ];
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target;
+          if (el === cinema) {
+            stageVisible = entry.isIntersecting;
+            positionArt();
+            updateFilm();
+            continue;
+          }
+          if (entry.isIntersecting) {
+            visibleEffects.add(el);
+            if (canMove() && !el.dataset.revealed)
+              el.classList.add("reveal-now");
+            el.dataset.revealed = "true";
+          } else visibleEffects.delete(el);
+          el.classList.toggle("on-stage", entry.isIntersecting && canMove());
+        }
+      },
+      { threshold: 0.07 },
+    );
+    [cinema, ...revealTargets].forEach((el) => observer.observe(el));
+  } else {
+    stageVisible = true;
+  }
+  setMotion();
+
+  const stage = cinema.querySelector(".cinema-stage");
+  let touchStart;
+  stage.addEventListener("pointerdown", (event) => {
+    if (
+      event.pointerType === "touch" &&
+      event.isPrimary &&
+      !event.target.closest("a,button,input")
+    ) {
+      touchStart = { x: event.clientX, y: event.clientY };
+    }
+  });
+  stage.addEventListener("pointercancel", () => {
+    touchStart = null;
+  });
+  stage.addEventListener("pointerup", (event) => {
+    if (!touchStart || event.pointerType !== "touch") return;
+    const dx = event.clientX - touchStart.x;
+    const dy = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) < 42 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    const index = chapterButtons.findIndex(
+      (button) => button.dataset.chapterChoice === selected,
+    );
+    showChapter(
+      chapterButtons[(index + (dx < 0 ? 1 : 2)) % 3].dataset.chapterChoice,
+    );
   });
 
+  const revenueExamples = {
+    pontual: [1150, 1900, 1500, 2800, 2000, 3250],
+    recorrente: [900, 1200, 1500, 1850, 2150, 2400],
+  };
+  const money = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: 0,
+    minimumFractionDigits: 0,
+  });
+  const revenueButtons = [...document.querySelectorAll("[data-revenue]")];
+  const bars = [...document.querySelectorAll(".micro-chart i")];
+  revenueButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const months = revenueExamples[button.dataset.revenue];
+      revenueButtons.forEach((option) =>
+        option.setAttribute("aria-pressed", String(option === button)),
+      );
+      bars.forEach((bar, index) =>
+        bar.style.setProperty("--bar", (months[index] / 3500) * 100 + "%"),
+      );
+      document.querySelector(".chart-total").textContent = money.format(
+        months.reduce((sum, value) => sum + value, 0),
+      );
+    });
+  });
   const identities = {
     nimbo: ["nimbo.", "Consultoria de negócios"],
     norte: ["NORTE", "Criação e estratégia"],
