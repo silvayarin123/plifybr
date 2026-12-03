@@ -813,7 +813,11 @@ summary:focus-visible,
   font-size: 0.94rem;
   margin-top: 3px;
 }
-.video-open {
+.product-videos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 18px;
   margin-top: 9px;
 }
 .light,
