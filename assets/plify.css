@@ -2304,6 +2304,11 @@ body.motion-paused *::after {
   background: #0b0b10;
   object-fit: contain;
 }
+.intro-film video:not(:fullscreen) {
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: clamp(8px, 1vw, 12px);
+  overflow: hidden;
+}
 .cinema-caption {
   display: flex; align-items: center; justify-content: space-between;
   min-height: 44px; gap: 12px; padding-inline: 2px;
