@@ -208,12 +208,55 @@
     updateSoundButton();
     startIntro();
   }
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) startIntro();
-      else pauseInline();
-    }).observe(introVideo);
+  // Observe the original slot so changing the player's size cannot move the trigger.
+  const filmSlot = introVideo.closest(".film-slot");
+  const filmPlayer = introVideo.closest(".film-player");
+  const filmHero = filmSlot.closest(".hero");
+  const closeMini = filmPlayer.querySelector(".film-close");
+  let playedIntro = !introVideo.paused;
+  let dismissedMini = false;
+
+  function setMini(active) {
+    filmPlayer.classList.toggle("is-mini", active);
+    filmHero.classList.toggle("has-miniplayer", active);
+    closeMini.hidden = !active;
   }
+  introVideo.addEventListener("playing", () => { playedIntro = true; });
+  introVideo.addEventListener("ended", () => setMini(false));
+  closeMini.addEventListener("click", () => {
+    dismissedMini = true;
+    introVideo.autoplay = false;
+    introVideo.pause();
+    setMini(false);
+  });
+
+  function syncMini() {
+    if (document.fullscreenElement || introVideo.webkitDisplayingFullscreen ||
+        document.pictureInPictureElement === introVideo) return;
+    const slot = filmSlot.getBoundingClientRect();
+    const headerBottom = header.getBoundingClientRect().bottom;
+    const scrolledPast = slot.bottom < headerBottom + slot.height * 0.45;
+    if (!scrolledPast) dismissedMini = false;
+    const dock = scrolledPast && playedIntro && !introVideo.ended && !dismissedMini && fallback.hidden;
+    setMini(dock);
+    if (!dock && slot.bottom > 0 && slot.top < innerHeight) startIntro();
+    else if (!dock && (slot.bottom <= 0 || slot.top >= innerHeight)) pauseInline();
+  }
+  // The slot's crossing point depends on the header and the responsive frame.
+  let miniFrame = 0;
+  function scheduleMini() {
+    if (miniFrame) return;
+    miniFrame = requestAnimationFrame(() => {
+      miniFrame = 0;
+      syncMini();
+    });
+  }
+  window.addEventListener("scroll", scheduleMini, { passive: true });
+  window.addEventListener("resize", scheduleMini);
+  document.addEventListener("fullscreenchange", scheduleMini);
+  introVideo.addEventListener("webkitendfullscreen", scheduleMini);
+  introVideo.addEventListener("leavepictureinpicture", scheduleMini);
+  syncMini();
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pauseInline();
     else startIntro();

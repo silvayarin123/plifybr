@@ -79,15 +79,22 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="launch wrap">
           <figure class="intro-film" id="video" aria-label="Funcionalidades da Plify">
-            <video id="intro-video" controls autoplay muted playsinline preload="auto" width="1920" height="1080"
-              poster="/assets/capa-funcionalidades.webp" aria-label="Conheça as funcionalidades da Plify em dois minutos">
-              <source src="/assets/funcionalidades-plify.mp4" type="video/mp4" />
-              <a href="/assets/funcionalidades-plify.mp4">Abrir o vídeo da Plify</a>
-            </video>
-            <button type="button" class="cinema-audio" aria-controls="intro-video" hidden>Ativar som</button>
+            <div class="film-slot">
+              <div class="film-player">
+                <video id="intro-video" controls autoplay muted playsinline preload="auto" width="1920" height="1080"
+                  poster="/assets/capa-funcionalidades-dublado.webp" aria-label="Funcionalidades da Plify com narração em português">
+                  <source src="/assets/funcionalidades-dublado.mp4" type="video/mp4" />
+                  <a href="/assets/funcionalidades-dublado.mp4">Abrir o vídeo dublado da Plify</a>
+                </video>
+                <div class="film-tools">
+                  <button type="button" class="cinema-audio" aria-controls="intro-video" hidden>Ativar som</button>
+                  <button type="button" class="film-close" aria-label="Fechar miniplayer" title="Fechar miniplayer" hidden>×</button>
+                </div>
+              </div>
+            </div>
             <figcaption class="cinema-caption">
               <span>Funcionalidades da Plify · 2 min</span>
-              <a class="film-fallback" href="/assets/funcionalidades-plify.mp4" hidden>Abrir vídeo</a>
+              <a class="film-fallback" href="/assets/funcionalidades-dublado.mp4" hidden>Abrir vídeo</a>
             </figcaption>
           </figure>
           <div class="launch-story">

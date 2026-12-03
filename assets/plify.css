@@ -2297,7 +2297,26 @@ body.motion-paused *::after {
   position: relative;
   scroll-margin-top: 8px;
 }
+.film-slot {
+  --rim: clamp(6px, .95vw, 13px);
+  position: relative;
+  padding: var(--rim);
+}
+.film-slot::before {
+  content: "";
+  display: block;
+  aspect-ratio: 16 / 9;
+}
+.film-player {
+  position: absolute;
+  inset: 0;
+  padding: var(--rim);
+  border-radius: calc(12px + var(--rim));
+  background: linear-gradient(145deg, #784247 0%, #312329 26%, #1d191e 68%, #612a31 100%);
+  box-shadow: inset 0 0 0 1px #c388895c, 0 12px 34px #0006;
+}
 .intro-film video {
+  display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16/9;
@@ -2305,9 +2324,48 @@ body.motion-paused *::after {
   object-fit: contain;
 }
 .intro-film video:not(:fullscreen) {
-  border: 1px solid rgb(255 255 255 / 22%);
-  border-radius: clamp(8px, 1vw, 12px);
+  border-radius: 12px;
   overflow: hidden;
+}
+.film-tools {
+  position: absolute;
+  top: calc(var(--rim) + 8px);
+  right: calc(var(--rim) + 8px);
+}
+.hero.has-miniplayer { z-index: 10; overflow: visible; }
+.film-player.is-mini {
+  --rim: 5px;
+  position: fixed;
+  inset: auto max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) auto;
+  width: clamp(260px, 24vw, 352px);
+  z-index: 10;
+  border-radius: 17px;
+  box-shadow: inset 0 0 0 1px #c388896b, 0 8px 28px #0008;
+}
+.is-mini .film-tools {
+  position: static;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 3px;
+}
+.film-close {
+  min-width: 44px;
+  min-height: 44px;
+  background: transparent;
+  color: white;
+  font-size: 1.55rem;
+  line-height: 1;
+  margin-left: auto;
+  border-radius: 12px;
+}
+.film-close:hover { background: #ffffff13; }
+@media (max-width: 700px) {
+  .film-player.is-mini {
+    width: clamp(180px, 49vw, 238px);
+    right: max(8px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
+  }
 }
 .cinema-caption {
   display: flex; align-items: center; justify-content: space-between;
@@ -2319,15 +2377,13 @@ body.motion-paused *::after {
   color: #fff; font-size: .82rem; background: transparent; padding: 0 5px;
 }
 .cinema-audio {
-  position: absolute;
-  z-index: 1;
-  inset: clamp(8px, 1.5vw, 16px) clamp(8px, 1.5vw, 16px) auto auto;
   padding: 0 14px;
   border: 1px solid #ffffff52;
   border-radius: 24px;
   background: #171318ed;
   font-weight: 650;
 }
+.is-mini .cinema-audio { padding: 0 6px; border: none; background: transparent; font-size: .75rem; }
 .cinema-audio::before {
   content: ""; width: 14px; height: 15px;
   background: linear-gradient(currentColor,currentColor) left center / 2px 35% no-repeat,
