@@ -79,14 +79,14 @@
       <section class="hero" id="inicio" aria-labelledby="hero-title">
         <div class="launch wrap">
           <figure class="intro-film" id="video" aria-label="Funcionalidades da Plify">
-            <video id="intro-video" controls playsinline preload="metadata" width="1920" height="1080"
+            <video id="intro-video" controls autoplay muted playsinline preload="auto" width="1920" height="1080"
               poster="/assets/capa-funcionalidades.webp" aria-label="Conheça as funcionalidades da Plify em dois minutos">
               <source src="/assets/funcionalidades-plify.mp4" type="video/mp4" />
               <a href="/assets/funcionalidades-plify.mp4">Abrir o vídeo da Plify</a>
             </video>
+            <button type="button" class="cinema-audio" aria-controls="intro-video" hidden>Ativar som</button>
             <figcaption class="cinema-caption">
               <span>Funcionalidades da Plify · 2 min</span>
-              <button type="button" class="cinema-audio" hidden>Ativar som</button>
               <a class="film-fallback" href="/assets/funcionalidades-plify.mp4" hidden>Abrir vídeo</a>
             </figcaption>
           </figure>

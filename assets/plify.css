@@ -2318,6 +2318,16 @@ body.motion-paused *::after {
   min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
   color: #fff; font-size: .82rem; background: transparent; padding: 0 5px;
 }
+.cinema-audio {
+  position: absolute;
+  z-index: 1;
+  inset: clamp(8px, 1.5vw, 16px) clamp(8px, 1.5vw, 16px) auto auto;
+  padding: 0 14px;
+  border: 1px solid #ffffff52;
+  border-radius: 24px;
+  background: #171318ed;
+  font-weight: 650;
+}
 .cinema-audio::before {
   content: ""; width: 14px; height: 15px;
   background: linear-gradient(currentColor,currentColor) left center / 2px 35% no-repeat,

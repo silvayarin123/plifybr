@@ -140,71 +140,83 @@
   const introVideo = document.getElementById("intro-video");
   const soundButton = document.querySelector(".cinema-audio");
   const fallback = document.querySelector(".film-fallback");
-  let needsPlay = false;
-  let autoAttempted = false;
+  let attemptedIntro = false;
+  let visitorInteracted = false;
 
   function updateSoundButton() {
-    soundButton.textContent = needsPlay ? "Reproduzir com som" :
-      introVideo.muted || introVideo.volume === 0 ? "Ativar som" : "Silenciar";
-    soundButton.hidden = !!introVideo.error;
-    soundButton.dataset.audible = String(!introVideo.muted && introVideo.volume > 0 && !introVideo.paused);
+    const audible = !introVideo.muted && introVideo.volume > 0;
+    soundButton.textContent = introVideo.paused ? "Reproduzir com som" :
+      audible ? "Silenciar" : "Ativar som";
+    soundButton.hidden = !fallback.hidden;
   }
   function showMediaError() {
     soundButton.hidden = true;
     fallback.hidden = false;
   }
-  async function startIntro() {
-    if (autoAttempted || document.hidden) return;
+  function introVisible() {
     const rect = introVideo.getBoundingClientRect();
-    if (rect.top >= window.innerHeight || rect.bottom <= 0) return;
-    autoAttempted = true;
+    return !document.hidden && rect.top < innerHeight && rect.bottom > 0;
+  }
+  async function startIntro() {
+    if (attemptedIntro || visitorInteracted || !introVisible()) return;
+    attemptedIntro = true;
+    // Safari can pause a running muted video when its sound is enabled.
+    // Make a fresh play request with sound, then fall back to inline muted playback.
+    if (!introVideo.paused) introVideo.pause();
+    introVideo.muted = false;
     try {
       await introVideo.play();
     } catch (error) {
-      if (error.name === "AbortError") return;
-      if (error.name !== "NotAllowedError") return showMediaError();
+      if (visitorInteracted) return;
+      if (error.name === "NotSupportedError") return showMediaError();
       introVideo.muted = true;
+      if (!introVisible()) {
+        attemptedIntro = false;
+        return;
+      }
       try {
         await introVideo.play();
       } catch (retryError) {
-        if (retryError.name === "AbortError") return;
-        if (retryError.name !== "NotAllowedError") return showMediaError();
-        needsPlay = true;
+        if (retryError.name === "NotSupportedError") return showMediaError();
+        if (!introVisible()) attemptedIntro = false;
       }
     }
     updateSoundButton();
   }
+  function markInteraction() { visitorInteracted = true; }
+  introVideo.addEventListener("pointerdown", markInteraction);
+  introVideo.addEventListener("keydown", markInteraction);
   soundButton.addEventListener("click", () => {
-    if (needsPlay || introVideo.muted || introVideo.volume === 0) {
+    markInteraction();
+    if (introVideo.paused || introVideo.muted || introVideo.volume === 0) {
       introVideo.muted = false;
       if (introVideo.volume === 0) introVideo.volume = 1;
-      introVideo.play().catch((error) => {
-        if (error.name !== "AbortError") {
-          needsPlay = true;
-          updateSoundButton();
-        }
-      });
+      introVideo.play().catch(updateSoundButton);
     } else introVideo.muted = true;
     updateSoundButton();
   });
-  introVideo.addEventListener("playing", () => {
-    needsPlay = false;
-    fallback.hidden = true;
-    updateSoundButton();
-  });
-  for (const event of ["volumechange", "pause"]) introVideo.addEventListener(event, updateSoundButton);
+  for (const event of ["playing", "volumechange", "pause", "ended"])
+    introVideo.addEventListener(event, updateSoundButton);
   introVideo.addEventListener("error", showMediaError);
   introVideo.querySelector("source").addEventListener("error", showMediaError);
+  function pauseInline() {
+    if (!document.fullscreenElement && !introVideo.webkitDisplayingFullscreen &&
+        document.pictureInPictureElement !== introVideo) introVideo.pause();
+  }
+  if (introVideo.error) showMediaError();
+  else {
+    updateSoundButton();
+    startIntro();
+  }
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) startIntro();
-      else if (!document.fullscreenElement && !introVideo.webkitDisplayingFullscreen &&
-               document.pictureInPictureElement !== introVideo) introVideo.pause();
+      else pauseInline();
     }).observe(introVideo);
-  } else startIntro();
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && document.pictureInPictureElement !== introVideo) introVideo.pause();
-    else if (!autoAttempted) startIntro();
+    if (document.hidden) pauseInline();
+    else startIntro();
   });
   let opener;
   const close = document.querySelector(".dialog-close");
